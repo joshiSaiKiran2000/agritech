@@ -24,8 +24,8 @@ export default function TabLayout() {
           shadowOpacity: 0.05,
           shadowOffset: { width: 0, height: -2 },
           shadowRadius: 10,
-          height: 56 + Math.max(insets.bottom, 8),
-          paddingBottom: Math.max(insets.bottom, 8),
+          height: 72 + Math.max(insets.bottom, 8),
+          paddingBottom: Math.max(insets.bottom, 8) + 12,
           paddingTop: 8,
         },
         tabBarLabelStyle: {

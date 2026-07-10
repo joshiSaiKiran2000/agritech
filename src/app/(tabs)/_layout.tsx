@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router';
 import { Colors } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { useColorScheme, View } from 'react-native';
+import { useColorScheme, View, Pressable } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
@@ -15,6 +15,12 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: themeColors.primary,
         tabBarInactiveTintColor: themeColors.textSecondary,
+        tabBarButton: (props) => (
+          <Pressable
+            {...props}
+            android_ripple={null}
+          />
+        ),
         tabBarStyle: {
           backgroundColor: themeColors.card,
           borderTopWidth: 1,

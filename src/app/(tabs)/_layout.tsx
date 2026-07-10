@@ -2,10 +2,12 @@ import { Tabs } from 'expo-router';
 import { Colors } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { useColorScheme } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
   const scheme = useColorScheme();
   const themeColors = Colors[scheme === 'unspecified' || !scheme ? 'light' : scheme];
+  const insets = useSafeAreaInsets();
 
   return (
     <Tabs
@@ -22,8 +24,8 @@ export default function TabLayout() {
           shadowOpacity: 0.05,
           shadowOffset: { width: 0, height: -2 },
           shadowRadius: 10,
-          height: 64,
-          paddingBottom: 8,
+          height: 56 + Math.max(insets.bottom, 8),
+          paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 8,
         },
         tabBarLabelStyle: {

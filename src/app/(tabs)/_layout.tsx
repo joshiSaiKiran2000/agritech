@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router';
 import { Colors } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { useColorScheme } from 'react-native';
+import { useColorScheme, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
@@ -24,14 +24,14 @@ export default function TabLayout() {
           shadowOpacity: 0.05,
           shadowOffset: { width: 0, height: -2 },
           shadowRadius: 10,
-          height: 72 + Math.max(insets.bottom, 8),
-          paddingBottom: Math.max(insets.bottom, 8) + 12,
-          paddingTop: 8,
+          height: 68 + Math.max(insets.bottom, 8),
+          paddingBottom: Math.max(insets.bottom, 8) + 10,
+          paddingTop: 10,
         },
         tabBarLabelStyle: {
           fontSize: 11,
-          fontWeight: '600',
-          marginTop: 2,
+          fontWeight: '700',
+          marginTop: 4,
         },
       }}
     >
@@ -40,7 +40,16 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? "home" : "home-outline"} size={22} color={color} />
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+            }}>
+              <Ionicons name={focused ? "home" : "home-outline"} size={20} color={focused ? themeColors.primary : color} />
+            </View>
           ),
         }}
       />
@@ -49,7 +58,16 @@ export default function TabLayout() {
         options={{
           title: 'Crops',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? "leaf" : "leaf-outline"} size={22} color={color} />
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+            }}>
+              <Ionicons name={focused ? "leaf" : "leaf-outline"} size={20} color={focused ? themeColors.primary : color} />
+            </View>
           ),
         }}
       />
@@ -58,7 +76,16 @@ export default function TabLayout() {
         options={{
           title: 'Market',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? "cart" : "cart-outline"} size={22} color={color} />
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+            }}>
+              <Ionicons name={focused ? "cart" : "cart-outline"} size={20} color={focused ? themeColors.primary : color} />
+            </View>
           ),
         }}
       />
@@ -67,7 +94,16 @@ export default function TabLayout() {
         options={{
           title: 'Profile',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? "person" : "person-outline"} size={22} color={color} />
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+            }}>
+              <Ionicons name={focused ? "person" : "person-outline"} size={20} color={focused ? themeColors.primary : color} />
+            </View>
           ),
         }}
       />

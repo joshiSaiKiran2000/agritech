@@ -5,9 +5,10 @@ import {
   View, 
   ScrollView, 
   TouchableOpacity, 
-  Dimensions,
-  FlatList,
-  Alert
+  Dimensions, 
+  TextInput,
+  Alert,
+  Image
 } from 'react-native';
 import { Colors } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,254 +16,688 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
 
+// Load generated local assets
+const tomatoImage = require('../../../assets/images/tomato.png');
+const paddyImage = require('../../../assets/images/paddy.png');
+const tractorImage = require('../../../assets/images/tractor.png');
+const rotavatorImage = require('../../../assets/images/rotavator.png');
+const harvesterImage = require('../../../assets/images/harvester.png');
+const sprayerImage = require('../../../assets/images/sprayer.png');
+
+// Types definitions
 interface BuyerDemandItem {
   id: string;
   cropName: string;
-  buyerName: string;
-  pricePerKg: number;
   qtyNeeded: string;
+  requiredBy: string;
   location: string;
+  state: string;
+  iconColor: string;
+  percentage?: string;
 }
 
-interface VendorListingItem {
+interface VendorSupplyItem {
   id: string;
   itemName: string;
-  vendorName: string;
   price: string;
-  type: string; // seed, fertilizer, pesticide
-  verified: boolean;
 }
 
-export default function MarketScreen() {
-  const [activeTab, setActiveTab] = useState<'buyer' | 'vendor'>('buyer');
-  const [unlockedContacts, setUnlockedContacts] = useState<{[key: string]: boolean}>({});
+interface MachineryItem {
+  id: string;
+  name: string;
+  price: string;
+  rating: number;
+}
 
-  // Mock data for Buyer Demands
+interface InsuranceItem {
+  id: string;
+  title: string;
+  desc: string;
+  iconName: any;
+  bgColor: string;
+  iconColor: string;
+}
+
+interface BankItem {
+  id: string;
+  title: string;
+  desc: string;
+  iconName: any;
+  bgColor: string;
+  iconColor: string;
+  actionText: string;
+}
+
+// Vendor images mapping
+const VENDOR_IMAGES: { [key: string]: any } = {
+  vs1: paddyImage, // Paddy Seeds
+  vs2: { uri: 'https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=200&auto=format&fit=crop&q=80' }, // Urea
+  vs3: { uri: 'https://images.unsplash.com/photo-1595855759920-86582396756a?w=200&auto=format&fit=crop&q=80' }, // DAP
+  vs4: { uri: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=200&auto=format&fit=crop&q=80' }, // Pesticide
+  vs5: { uri: 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=200&auto=format&fit=crop&q=80' }, // Nutrients
+  vs6: { uri: 'https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?w=200&auto=format&fit=crop&q=80' }, // Drip Kit
+};
+
+// Machinery images mapping
+const MACHINERY_IMAGES: { [key: string]: any } = {
+  mr1: tractorImage,
+  mr2: rotavatorImage,
+  mr3: harvesterImage,
+  mr4: sprayerImage,
+};
+
+export default function MarketScreen() {
+  const [currentScreen, setCurrentScreen] = useState<'main' | 'buyer_demands' | 'vendor_supplies' | 'machinery_rental' | 'insurance' | 'banks'>('main');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // 1. Mock Data for Buyer Demands
   const buyerDemands: BuyerDemandItem[] = [
     {
-      id: 'b1',
-      cropName: 'Onion-VerTest2',
-      buyerName: 'TEST_VerBuyer2',
-      pricePerKg: 22,
-      qtyNeeded: '700 kg',
-      location: 'Pune'
+      id: 'bd1',
+      cropName: 'Tomato',
+      qtyNeeded: '10,000 kg',
+      requiredBy: '20 Jun 2024',
+      location: 'Rampura',
+      state: 'Mandya',
+      iconColor: '#EF4444',
+      percentage: '40%'
     },
     {
-      id: 'b2',
-      cropName: 'Potato-Jyoti',
-      buyerName: 'FreshCorp Foods',
-      pricePerKg: 18,
-      qtyNeeded: '1200 kg',
-      location: 'Nashik Mandi'
+      id: 'bd2',
+      cropName: 'Paddy',
+      qtyNeeded: '50,000 kg',
+      requiredBy: '25 Jun 2024',
+      location: 'Mandya',
+      state: 'Karnataka',
+      iconColor: '#F59E0B'
     },
     {
-      id: 'b3',
-      cropName: 'Tomato-Hybrid',
-      buyerName: 'Kalyan Traders',
-      pricePerKg: 35,
-      qtyNeeded: '500 kg',
-      location: 'Mumbai'
+      id: 'bd3',
+      cropName: 'Ragi',
+      qtyNeeded: '5,000 kg',
+      requiredBy: '18 Jun 2024',
+      location: 'Mandya',
+      state: 'Karnataka',
+      iconColor: '#8B5CF6'
+    },
+    {
+      id: 'bd4',
+      cropName: 'Maize',
+      qtyNeeded: '8,000 kg',
+      requiredBy: '22 Jun 2024',
+      location: 'Hassan',
+      state: 'Karnataka',
+      iconColor: '#3B82F6'
     }
   ];
 
-  // Mock data for Vendor Listings
-  const vendorListings: VendorListingItem[] = [
+  // 2. Mock Data for Vendor Supplies
+  const vendorSupplies: VendorSupplyItem[] = [
     {
-      id: 'v1',
-      itemName: 'Hybrid Rice XZ',
-      vendorName: 'TEST_VerVendor - seed',
-      price: '₹60/kg',
-      type: 'Seed',
-      verified: true
+      id: 'vs1',
+      itemName: 'Paddy Seeds',
+      price: '₹950 / kg'
     },
     {
-      id: 'v2',
-      itemName: 'N-P-K Organic Fertilizer',
-      vendorName: 'BioGrow India Ltd',
-      price: '₹450/bag',
-      type: 'Fertilizer',
-      verified: true
+      id: 'vs2',
+      itemName: 'Urea Fertilizer',
+      price: '₹266 / bag'
     },
     {
-      id: 'v3',
-      itemName: 'Premium Wheat Seeds',
-      vendorName: 'Sahyadri Seeds Inc',
-      price: '₹85/kg',
-      type: 'Seed',
-      verified: false
+      id: 'vs3',
+      itemName: 'DAP Fertilizer',
+      price: '₹1350 / bag'
+    },
+    {
+      id: 'vs4',
+      itemName: 'Organic Pesticide',
+      price: '₹480 / bottle'
+    },
+    {
+      id: 'vs5',
+      itemName: 'Micronutrients',
+      price: '₹220 / pack'
+    },
+    {
+      id: 'vs6',
+      itemName: 'Drip Irrigation Kit',
+      price: '₹2,500 / kit'
     }
   ];
 
-  const handleRequestContact = (id: string, name: string) => {
-    if (unlockedContacts[id]) {
-      Alert.alert("Contact Details", `Phone: +91 98234 ${Math.floor(10000 + Math.random() * 90000)}\nEmail: contact@${name.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`);
-    } else {
-      Alert.alert(
-        "Request Contact",
-        `Would you like to request connection with ${name}?`,
-        [
-          { text: "Cancel", style: "cancel" },
-          { 
-            text: "Request", 
-            onPress: () => {
-              setUnlockedContacts(prev => ({ ...prev, [id]: true }));
-              Alert.alert("Success", "Contact request approved! Tap again to view contact information.");
-            }
-          }
-        ]
-      );
+  // 3. Mock Data for Machinery Rental
+  const machineryRental: MachineryItem[] = [
+    {
+      id: 'mr1',
+      name: 'Tractor',
+      price: '₹1200 / hr',
+      rating: 4.5
+    },
+    {
+      id: 'mr2',
+      name: 'Rotavator',
+      price: '₹800 / hr',
+      rating: 4.2
+    },
+    {
+      id: 'mr3',
+      name: 'Harvester',
+      price: '₹2500 / hr',
+      rating: 4.7
+    },
+    {
+      id: 'mr4',
+      name: 'Sprayer',
+      price: '₹600 / hr',
+      rating: 4.3
     }
-  };
+  ];
 
-  const renderBuyerDemandCard = (item: BuyerDemandItem) => {
-    const isUnlocked = unlockedContacts[item.id];
-    return (
-      <View key={item.id} style={styles.card}>
-        <View style={styles.cardHeader}>
-          <Text style={styles.cardTitle}>{item.cropName}</Text>
-          <View style={styles.priceBadge}>
-            <Text style={styles.priceText}>₹{item.pricePerKg}/kg</Text>
-          </View>
-        </View>
-        
-        <Text style={styles.cardSubtitle}>{item.buyerName}</Text>
-        
-        <View style={styles.metadataRow}>
-          <View style={styles.metaBadge}>
-            <Ionicons name="cube-outline" size={13} color="#4B5563" />
-            <Text style={styles.metaBadgeText}>{item.qtyNeeded} needed</Text>
-          </View>
+  // 4. Mock Data for Insurance
+  const insuranceProducts: InsuranceItem[] = [
+    {
+      id: 'ins1',
+      title: 'Crop Insurance',
+      desc: 'Protect your crops from weather risks',
+      iconName: 'leaf',
+      bgColor: '#E8F2ED',
+      iconColor: '#144D39'
+    },
+    {
+      id: 'ins2',
+      title: 'Livestock Insurance',
+      desc: 'Protect your valuable animals',
+      iconName: 'paw',
+      bgColor: '#FEF3C7',
+      iconColor: '#D97706'
+    },
+    {
+      id: 'ins3',
+      title: 'Health Insurance',
+      desc: 'Affordable plans for you and your family',
+      iconName: 'heart',
+      bgColor: '#E0F2FE',
+      iconColor: '#0284C7'
+    },
+    {
+      id: 'ins4',
+      title: 'PMFBY',
+      desc: 'Pradhan Mantri Fasal Bima Yojana scheme',
+      iconName: 'business',
+      bgColor: '#F3E8FF',
+      iconColor: '#7C3AED'
+    }
+  ];
 
-          <View style={styles.metaBadge}>
-            <Ionicons name="location-outline" size={13} color="#4B5563" />
-            <Text style={styles.metaBadgeText}>{item.location}</Text>
-          </View>
-        </View>
+  // 5. Mock Data for Banks
+  const bankProducts: BankItem[] = [
+    {
+      id: 'bk1',
+      title: 'KCC Loan',
+      desc: 'Kisan Credit Card easy credit access',
+      iconName: 'wallet',
+      bgColor: '#E8F2ED',
+      iconColor: '#144D39',
+      actionText: 'Apply Now'
+    },
+    {
+      id: 'bk2',
+      title: 'Agriculture Loan',
+      desc: 'Low interest rates for agricultural activities',
+      iconName: 'cash',
+      bgColor: '#EFF6FF',
+      iconColor: '#3B82F6',
+      actionText: 'Apply Now'
+    },
+    {
+      id: 'bk3',
+      title: 'Equipment Loan',
+      desc: 'Hassle-free financing for new machinery',
+      iconName: 'construct',
+      bgColor: '#FEF3C7',
+      iconColor: '#D97706',
+      actionText: 'Apply Now'
+    },
+    {
+      id: 'bk4',
+      title: 'Government Schemes',
+      desc: 'Check eligibility for interest subventions',
+      iconName: 'document-text',
+      bgColor: '#ECFDF5',
+      iconColor: '#10B981',
+      actionText: 'View'
+    }
+  ];
 
-        <TouchableOpacity 
-          style={[styles.contactBtn, isUnlocked ? styles.contactBtnUnlocked : null]}
-          onPress={() => handleRequestContact(item.id, item.buyerName)}
-          activeOpacity={0.8}
-        >
-          <Ionicons 
-            name={isUnlocked ? "call" : "lock-closed"} 
-            size={15} 
-            color={isUnlocked ? "#FFFFFF" : Colors.light.primary} 
-            style={styles.contactBtnIcon}
-          />
-          <Text style={[styles.contactBtnText, isUnlocked ? styles.contactBtnTextUnlocked : null]}>
-            {isUnlocked ? "Call Buyer" : "Request Contact"}
-          </Text>
-        </TouchableOpacity>
-      </View>
+  const handleApplyAction = (title: string) => {
+    Alert.alert(
+      "Application Request",
+      `Would you like to register/apply for ${title}?`,
+      [
+        { text: "Cancel", style: "cancel" },
+        { 
+          text: "Yes, Apply", 
+          onPress: () => Alert.alert("Success", `Your application request for ${title} has been submitted! Our executive will contact you shortly.`)
+        }
+      ]
     );
   };
 
-  const renderVendorListingCard = (item: VendorListingItem) => {
-    const isUnlocked = unlockedContacts[item.id];
-    return (
-      <View key={item.id} style={styles.card}>
-        <View style={styles.cardHeader}>
-          <View style={styles.vendorItemLeft}>
-            <View style={styles.leafIconBox}>
-              <Ionicons name="leaf" size={18} color={Colors.light.primary} />
-            </View>
-            <View>
-              <Text style={styles.cardTitle}>{item.itemName}</Text>
-              <View style={styles.vendorSubRow}>
-                <Text style={styles.cardSubtitle}>{item.vendorName}</Text>
-                <Text style={styles.dotSeparator}>•</Text>
-                <Text style={styles.vendorType}>{item.type}</Text>
-              </View>
-            </View>
-          </View>
-          
-          <View style={styles.priceContainer}>
-            <Text style={styles.priceText}>{item.price}</Text>
-            {item.verified && (
-              <View style={styles.verifiedRow}>
-                <Ionicons name="checkmark-circle" size={12} color="#059669" />
-                <Text style={styles.verifiedText}>Verified</Text>
-              </View>
-            )}
-          </View>
-        </View>
-
-        <TouchableOpacity 
-          style={[styles.contactBtn, isUnlocked ? styles.contactBtnUnlocked : null]}
-          onPress={() => handleRequestContact(item.id, item.vendorName)}
-          activeOpacity={0.8}
-        >
-          <Ionicons 
-            name={isUnlocked ? "call" : "lock-closed"} 
-            size={15} 
-            color={isUnlocked ? "#FFFFFF" : Colors.light.primary} 
-            style={styles.contactBtnIcon}
-          />
-          <Text style={[styles.contactBtnText, isUnlocked ? styles.contactBtnTextUnlocked : null]}>
-            {isUnlocked ? "Call Vendor" : "Request Contact"}
-          </Text>
-        </TouchableOpacity>
-      </View>
-    );
+  const handleBackToMain = () => {
+    setSearchQuery('');
+    setCurrentScreen('main');
   };
 
-  return (
-    <SafeAreaView style={styles.safeArea}>
+  // --- Sub-Screen Renders ---
+
+  // 1. MAIN HUD
+  const renderMainScreen = () => {
+    return (
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {/* Upper header */}
+        {/* Marketplace Title */}
         <View style={styles.header}>
           <Text style={styles.headerTitle}>Marketplace</Text>
-          <Text style={styles.locationSub}>Buyer demand & vendor catalog — powered by KrishiSetu</Text>
-        </View>
-
-        {/* Machinery Rental & Insurance Options (at top) */}
-        <View style={styles.topShortcutsContainer}>
-          <TouchableOpacity style={styles.shortcutCard} onPress={() => Alert.alert("Machinery Rental", "Browse available tractors, seeders, and harvesters for rent in Nashik Rural.")}>
-            <View style={[styles.shortcutIconCircle, { backgroundColor: '#EFF6FF' }]}>
-              <Ionicons name="construct" size={20} color="#3B82F6" />
-            </View>
-            <Text style={styles.shortcutText}>Machinery Rental</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.shortcutCard} onPress={() => Alert.alert("Agri Insurance", "Explore government and private crop insurance schemes for the current Rabi season.")}>
-            <View style={[styles.shortcutIconCircle, { backgroundColor: '#ECFDF5' }]}>
-              <Ionicons name="shield-checkmark" size={20} color="#10B981" />
-            </View>
-            <Text style={styles.shortcutText}>Agri Insurance</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Tab Switcher */}
-        <View style={styles.tabContainer}>
-          <TouchableOpacity 
-            style={[styles.tabButton, activeTab === 'buyer' ? styles.tabActive : null]}
-            onPress={() => setActiveTab('buyer')}
-          >
-            <Ionicons name="people" size={16} color={activeTab === 'buyer' ? '#FFFFFF' : Colors.light.primary} style={styles.tabIcon} />
-            <Text style={[styles.tabText, activeTab === 'buyer' ? styles.tabTextActive : null]}>Buyer Demand</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity 
-            style={[styles.tabButton, activeTab === 'vendor' ? styles.tabActive : null]}
-            onPress={() => setActiveTab('vendor')}
-          >
-            <Ionicons name="storefront" size={16} color={activeTab === 'vendor' ? '#FFFFFF' : Colors.light.primary} style={styles.tabIcon} />
-            <Text style={[styles.tabText, activeTab === 'vendor' ? styles.tabTextActive : null]}>Vendor Listings</Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Listing cards */}
-        {activeTab === 'buyer' ? (
-          <View style={styles.cardsContainer}>
-            {buyerDemands.map(renderBuyerDemandCard)}
+          <View style={styles.locationContainer}>
+            <Ionicons name="location-sharp" size={14} color={Colors.light.primary} />
+            <Text style={styles.locationText}>Rampura Village</Text>
           </View>
-        ) : (
-          <View style={styles.cardsContainer}>
-            {vendorListings.map(renderVendorListingCard)}
+        </View>
+
+        {/* Search Bar */}
+        <View style={styles.searchBarContainer}>
+          <Ionicons name="search" size={20} color="#9CA3AF" style={styles.searchIcon} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder="Search crops, seeds, machinery..."
+            placeholderTextColor="#9CA3AF"
+            value={searchQuery}
+            onChangeText={(text) => {
+              setSearchQuery(text);
+            }}
+          />
+        </View>
+
+        {/* Category Grid */}
+        <View style={styles.gridSection}>
+          <View style={styles.categoryGrid}>
+            {/* Category: Buyer Demand */}
+            <TouchableOpacity 
+              style={styles.categoryCard} 
+              onPress={() => setCurrentScreen('buyer_demands')}
+              activeOpacity={0.8}
+            >
+              <View style={[styles.categoryIconContainer, { backgroundColor: '#FFFBEB' }]}>
+                <Ionicons name="document-text" size={22} color="#D97706" />
+              </View>
+              <Text style={styles.categoryText}>Buyer Demand</Text>
+            </TouchableOpacity>
+
+            {/* Category: Vendor Supplies */}
+            <TouchableOpacity 
+              style={styles.categoryCard} 
+              onPress={() => setCurrentScreen('vendor_supplies')}
+              activeOpacity={0.8}
+            >
+              <View style={[styles.categoryIconContainer, { backgroundColor: '#F5F3FF' }]}>
+                <Ionicons name="storefront" size={22} color="#7C3AED" />
+              </View>
+              <Text style={styles.categoryText}>Vendor Supplies</Text>
+            </TouchableOpacity>
+
+            {/* Category: Machinery Rental */}
+            <TouchableOpacity 
+              style={styles.categoryCard} 
+              onPress={() => setCurrentScreen('machinery_rental')}
+              activeOpacity={0.8}
+            >
+              <View style={[styles.categoryIconContainer, { backgroundColor: '#FFF5F5' }]}>
+                <Ionicons name="construct" size={22} color="#E53E3E" />
+              </View>
+              <Text style={styles.categoryText}>Machinery Rental</Text>
+            </TouchableOpacity>
+
+            {/* Category: Insurance */}
+            <TouchableOpacity 
+              style={styles.categoryCard} 
+              onPress={() => setCurrentScreen('insurance')}
+              activeOpacity={0.8}
+            >
+              <View style={[styles.categoryIconContainer, { backgroundColor: '#ECFDF5' }]}>
+                <Ionicons name="shield-checkmark" size={22} color="#059669" />
+              </View>
+              <Text style={styles.categoryText}>Insurance</Text>
+            </TouchableOpacity>
+
+            {/* Category: Banks */}
+            <TouchableOpacity 
+              style={styles.categoryCard} 
+              onPress={() => setCurrentScreen('banks')}
+              activeOpacity={0.8}
+            >
+              <View style={[styles.categoryIconContainer, { backgroundColor: '#EFF6FF' }]}>
+                <Ionicons name="card" size={22} color="#2563EB" />
+              </View>
+              <Text style={styles.categoryText}>Banks</Text>
+            </TouchableOpacity>
+
+            {/* Category: All Categories */}
+            <TouchableOpacity 
+              style={styles.categoryCard} 
+              onPress={() => Alert.alert("Categories", "No additional categories available currently.")}
+              activeOpacity={0.8}
+            >
+              <View style={[styles.categoryIconContainer, { backgroundColor: '#F3F4F6' }]}>
+                <Ionicons name="grid" size={22} color="#4B5563" />
+              </View>
+              <Text style={styles.categoryText}>All Categories</Text>
+            </TouchableOpacity>
           </View>
-        )}
+        </View>
+
+        {/* Buyer Demands Preview List */}
+        <View style={styles.sectionHeaderRow}>
+          <Text style={styles.sectionHeading}>Buyer Demands</Text>
+          <TouchableOpacity onPress={() => setCurrentScreen('buyer_demands')}>
+            <Text style={styles.viewAllText}>View All</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.demandsList}>
+          {buyerDemands.slice(0, 2).map((item) => {
+            const isTomato = item.cropName === 'Tomato';
+            const imgSource = isTomato ? tomatoImage : paddyImage;
+            return (
+              <View key={item.id} style={styles.demandListItem}>
+                <View style={styles.demandItemLeft}>
+                  <Image source={imgSource} style={styles.cropThumb} />
+                  <View style={{ marginLeft: 4 }}>
+                    <Text style={styles.demandCropName}>{item.cropName}</Text>
+                    <Text style={styles.demandQty}>{item.qtyNeeded}</Text>
+                    <Text style={styles.demandDate}>By {item.requiredBy}</Text>
+                  </View>
+                </View>
+                <View style={styles.demandItemRight}>
+                  {item.percentage && (
+                    <View style={styles.percentageBadge}>
+                      <Text style={styles.percentageText}>{item.percentage}</Text>
+                    </View>
+                  )}
+                  <Text style={styles.demandLocation}>{item.location}</Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
       </ScrollView>
+    );
+  };
+
+  // Helper render for sub-view headers
+  const renderSubHeader = (title: string) => {
+    return (
+      <View style={styles.subHeader}>
+        <TouchableOpacity onPress={handleBackToMain} style={styles.backBtn}>
+          <Ionicons name="arrow-back" size={24} color={Colors.light.text} />
+        </TouchableOpacity>
+        <Text style={styles.subHeaderTitle}>{title}</Text>
+        <View style={styles.headerSpacer} />
+      </View>
+    );
+  };
+
+  // Helper render for Filter & Sort Controls Row
+  const renderFilterSortRow = () => {
+    return (
+      <View style={styles.filterSortRow}>
+        <TouchableOpacity style={styles.filterSortBtn} onPress={() => Alert.alert("Filter", "Filter options coming soon!")}>
+          <Ionicons name="funnel-outline" size={16} color="#4B5563" />
+          <Text style={styles.filterSortText}>Filter</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.filterSortBtn} onPress={() => Alert.alert("Sort", "Sort options coming soon!")}>
+          <Ionicons name="swap-vertical-outline" size={16} color="#4B5563" />
+          <Text style={styles.filterSortText}>Sort</Text>
+          <Ionicons name="chevron-down" size={12} color="#9CA3AF" style={{ marginLeft: 2 }} />
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  // 2. BUYER DEMANDS SUB-VIEW
+  const renderBuyerDemandsScreen = () => {
+    const filtered = buyerDemands.filter(item => 
+      item.cropName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.location.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    return (
+      <View style={styles.subViewContainer}>
+        {renderSubHeader("Buyer Demands")}
+        {renderFilterSortRow()}
+
+        <ScrollView contentContainerStyle={styles.subViewScrollContent} showsVerticalScrollIndicator={false}>
+          <View style={styles.listContainer}>
+            {filtered.map((item) => {
+              const isTomato = item.cropName === 'Tomato';
+              const imgSource = isTomato ? tomatoImage : paddyImage;
+              return (
+                <TouchableOpacity 
+                  key={item.id} 
+                  style={styles.demandDetailCard}
+                  onPress={() => handleApplyAction(`Selling crops to buyer at ${item.location}`)}
+                  activeOpacity={0.8}
+                >
+                  <View style={styles.demandCardLeft}>
+                    <Image source={imgSource} style={styles.cropThumbBig} />
+                    <View style={{ marginLeft: 4 }}>
+                      <Text style={styles.cardCropName}>{item.cropName}</Text>
+                      <Text style={styles.cardQtyValue}>{item.qtyNeeded}</Text>
+                      <Text style={styles.cardDateValue}>Required by {item.requiredBy}</Text>
+                      <Text style={styles.cardLocValue}>{item.location}, {item.state}</Text>
+                    </View>
+                  </View>
+                  <Ionicons name="chevron-forward" size={20} color="#9CA3AF" />
+                </TouchableOpacity>
+              );
+            })}
+
+            {filtered.length === 0 && (
+              <Text style={styles.noResultsText}>No buyer demands found matching your search.</Text>
+            )}
+          </View>
+        </ScrollView>
+      </View>
+    );
+  };
+
+  // 3. VENDOR SUPPLIES SUB-VIEW
+  const renderVendorSuppliesScreen = () => {
+    const filtered = vendorSupplies.filter(item => 
+      item.itemName.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    return (
+      <View style={styles.subViewContainer}>
+        {renderSubHeader("Vendor Supplies")}
+        {renderFilterSortRow()}
+
+        <ScrollView contentContainerStyle={styles.subViewScrollContent} showsVerticalScrollIndicator={false}>
+          <View style={styles.productGrid}>
+            {filtered.map((item) => (
+              <TouchableOpacity 
+                key={item.id} 
+                style={styles.productCard}
+                onPress={() => handleApplyAction(`Purchase of ${item.itemName}`)}
+                activeOpacity={0.8}
+              >
+                <View style={styles.productImageContainer}>
+                  <Image source={VENDOR_IMAGES[item.id]} style={styles.productImage} />
+                </View>
+                <View style={styles.productInfo}>
+                  <Text style={styles.productName}>{item.itemName}</Text>
+                  <Text style={styles.productPrice}>{item.price}</Text>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+          {filtered.length === 0 && (
+            <Text style={styles.noResultsText}>No vendor items found matching your search.</Text>
+          )}
+        </ScrollView>
+      </View>
+    );
+  };
+
+  // 4. MACHINERY RENTAL SUB-VIEW
+  const renderMachineryScreen = () => {
+    const filtered = machineryRental.filter(item => 
+      item.name.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    return (
+      <View style={styles.subViewContainer}>
+        {renderSubHeader("Machinery Rental")}
+        {renderFilterSortRow()}
+
+        <ScrollView contentContainerStyle={styles.subViewScrollContent} showsVerticalScrollIndicator={false}>
+          <View style={styles.productGrid}>
+            {filtered.map((item) => (
+              <TouchableOpacity 
+                key={item.id} 
+                style={styles.productCard}
+                onPress={() => handleApplyAction(`Rental of ${item.name}`)}
+                activeOpacity={0.8}
+              >
+                <View style={styles.productImageContainer}>
+                  <Image source={MACHINERY_IMAGES[item.id]} style={styles.productImage} />
+                </View>
+                <View style={styles.productInfo}>
+                  <Text style={styles.productName}>{item.name}</Text>
+                  <Text style={styles.productPrice}>{item.price}</Text>
+                  <View style={styles.ratingRow}>
+                    <Ionicons name="star" size={14} color="#F59E0B" />
+                    <Text style={styles.ratingText}>{item.rating}</Text>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+          
+          {filtered.length > 0 && (
+            <TouchableOpacity 
+              style={styles.bottomCtaButton}
+              onPress={() => Alert.alert("Machinery Rental", "Showing all listed machines in your region.")}
+            >
+              <Text style={styles.bottomCtaButtonText}>View All Machinery</Text>
+            </TouchableOpacity>
+          )}
+
+          {filtered.length === 0 && (
+            <Text style={styles.noResultsText}>No machinery found matching your search.</Text>
+          )}
+        </ScrollView>
+      </View>
+    );
+  };
+
+  // 5. INSURANCE SUB-VIEW
+  const renderInsuranceScreen = () => {
+    const filtered = insuranceProducts.filter(item => 
+      item.title.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    return (
+      <View style={styles.subViewContainer}>
+        {renderSubHeader("Insurance")}
+        
+        <ScrollView contentContainerStyle={styles.subViewScrollContent} showsVerticalScrollIndicator={false}>
+          <View style={styles.listContainer}>
+            {filtered.map((item) => (
+              <View key={item.id} style={styles.serviceRowItem}>
+                <View style={styles.serviceRowLeft}>
+                  <View style={[styles.serviceIconContainer, { backgroundColor: item.bgColor }]}>
+                    <Ionicons name={item.iconName} size={24} color={item.iconColor} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.serviceTitle}>{item.title}</Text>
+                    <Text style={styles.serviceDesc}>{item.desc}</Text>
+                  </View>
+                </View>
+                <TouchableOpacity 
+                  style={styles.serviceApplyBtn} 
+                  onPress={() => handleApplyAction(item.title)}
+                >
+                  <Text style={styles.serviceApplyText}>Apply Now</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+
+            {filtered.length === 0 && (
+              <Text style={styles.noResultsText}>No insurance plans found matching your search.</Text>
+            )}
+          </View>
+        </ScrollView>
+      </View>
+    );
+  };
+
+  // 6. BANKS SUB-VIEW
+  const renderBanksScreen = () => {
+    const filtered = bankProducts.filter(item => 
+      item.title.toLowerCase().includes(searchQuery.toLowerCase())
+    );
+
+    return (
+      <View style={styles.subViewContainer}>
+        {renderSubHeader("Banks")}
+
+        <ScrollView contentContainerStyle={styles.subViewScrollContent} showsVerticalScrollIndicator={false}>
+          <View style={styles.listContainer}>
+            {filtered.map((item) => (
+              <View key={item.id} style={styles.serviceRowItem}>
+                <View style={styles.serviceRowLeft}>
+                  <View style={[styles.serviceIconContainer, { backgroundColor: item.bgColor }]}>
+                    <Ionicons name={item.iconName} size={24} color={item.iconColor} />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.serviceTitle}>{item.title}</Text>
+                    <Text style={styles.serviceDesc}>{item.desc}</Text>
+                  </View>
+                </View>
+                <TouchableOpacity 
+                  style={[
+                    styles.serviceApplyBtn, 
+                    item.actionText === 'View' ? { backgroundColor: '#F3F4F6' } : null
+                  ]} 
+                  onPress={() => handleApplyAction(item.title)}
+                >
+                  <Text style={[
+                    styles.serviceApplyText,
+                    item.actionText === 'View' ? { color: '#059669' } : null
+                  ]}>
+                    {item.actionText}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+
+            {filtered.length === 0 && (
+              <Text style={styles.noResultsText}>No banking products found matching your search.</Text>
+            )}
+          </View>
+        </ScrollView>
+      </View>
+    );
+  };
+
+  // Screen Switcher Render
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      {currentScreen === 'main' && renderMainScreen()}
+      {currentScreen === 'buyer_demands' && renderBuyerDemandsScreen()}
+      {currentScreen === 'vendor_supplies' && renderVendorSuppliesScreen()}
+      {currentScreen === 'machinery_rental' && renderMachineryScreen()}
+      {currentScreen === 'insurance' && renderInsuranceScreen()}
+      {currentScreen === 'banks' && renderBanksScreen()}
     </SafeAreaView>
   );
 }
@@ -278,213 +713,399 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 20,
     paddingTop: 10,
-    paddingBottom: 15,
+    paddingBottom: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   headerTitle: {
     fontSize: 26,
     fontWeight: '800',
     color: Colors.light.text,
+    letterSpacing: -0.5,
   },
-  locationSub: {
-    fontSize: 13,
-    color: Colors.light.textSecondary,
-    marginTop: 4,
-  },
-  topShortcutsContainer: {
+  locationContainer: {
     flexDirection: 'row',
-    paddingHorizontal: 20,
-    gap: 12,
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#EAEFEA',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+  },
+  locationText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: Colors.light.primary,
+    marginLeft: 3,
+  },
+  searchBarContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#E5E7EB',
+    borderRadius: 14,
+    marginHorizontal: 20,
+    height: 48,
+    paddingHorizontal: 14,
     marginBottom: 20,
   },
-  shortcutCard: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#E8EFEA',
-    shadowColor: '#144D39',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.03,
-    shadowRadius: 12,
-    elevation: 2,
-    gap: 10,
+  searchIcon: {
+    marginRight: 8,
   },
-  shortcutIconCircle: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+  searchInput: {
+    flex: 1,
+    fontSize: 15,
+    color: Colors.light.text,
+  },
+  gridSection: {
+    paddingHorizontal: 20,
+    marginBottom: 24,
+  },
+  categoryGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  categoryCard: {
+    backgroundColor: '#FFFFFF',
+    width: (width - 40 - 24) / 3, // 3 items per row
+    paddingVertical: 14,
+    paddingHorizontal: 8,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.2,
+    borderColor: '#EAEFEA',
+    shadowColor: '#144D39',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.02,
+    shadowRadius: 8,
+    elevation: 1,
+  },
+  categoryIconContainer: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
+    marginBottom: 8,
   },
-  shortcutText: {
+  categoryText: {
     fontSize: 11,
     fontWeight: '700',
     color: Colors.light.text,
+    textAlign: 'center',
   },
-  tabContainer: {
-    flexDirection: 'row',
-    paddingHorizontal: 20,
-    gap: 12,
-    marginBottom: 20,
-  },
-  tabButton: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1.5,
-    borderColor: Colors.light.primary,
-    borderRadius: 99,
-    paddingVertical: 10,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  tabActive: {
-    backgroundColor: Colors.light.primary,
-  },
-  tabIcon: {
-    marginRight: 6,
-  },
-  tabText: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: Colors.light.primary,
-  },
-  tabTextActive: {
-    color: '#FFFFFF',
-  },
-  cardsContainer: {
-    paddingHorizontal: 20,
-    gap: 16,
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    padding: 18,
-    borderWidth: 1,
-    borderColor: '#E8EFEA',
-    shadowColor: '#144D39',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.04,
-    shadowRadius: 12,
-    elevation: 3,
-  },
-  cardHeader: {
+  sectionHeaderRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 6,
-  },
-  vendorItemLeft: {
-    flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    flex: 1,
+    paddingHorizontal: 20,
+    marginBottom: 12,
   },
-  leafIconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: 8,
-    backgroundColor: Colors.light.primaryLight,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  cardTitle: {
-    fontSize: 16,
+  sectionHeading: {
+    fontSize: 18,
     fontWeight: '800',
     color: Colors.light.text,
   },
-  priceBadge: {
-    backgroundColor: Colors.light.accentLight,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  priceContainer: {
-    alignItems: 'flex-end',
-  },
-  priceText: {
+  viewAllText: {
     fontSize: 14,
-    fontWeight: '800',
-    color: Colors.light.accent,
+    color: Colors.light.primary,
+    fontWeight: '700',
   },
-  verifiedRow: {
+  demandsList: {
+    paddingHorizontal: 20,
+    gap: 12,
+  },
+  demandListItem: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 14,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#EAEFEA',
+    shadowColor: '#10B981',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.01,
+    shadowRadius: 6,
+    elevation: 1,
+  },
+  demandItemLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 3,
+    gap: 12,
+  },
+  cropThumb: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    backgroundColor: '#F3F4F6',
+  },
+  demandCropName: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: Colors.light.text,
+  },
+  demandQty: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: Colors.light.textSecondary,
     marginTop: 2,
   },
-  verifiedText: {
-    fontSize: 9,
+  demandDate: {
+    fontSize: 10,
+    color: '#9CA3AF',
+    marginTop: 1,
+  },
+  demandItemRight: {
+    alignItems: 'flex-end',
+    gap: 6,
+  },
+  percentageBadge: {
+    backgroundColor: '#FEE2E2',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 6,
+  },
+  percentageText: {
+    fontSize: 10,
     fontWeight: '700',
-    color: '#059669',
+    color: '#EF4444',
   },
-  cardSubtitle: {
-    fontSize: 12,
-    color: Colors.light.textSecondary,
-    marginBottom: 12,
+  demandLocation: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: Colors.light.primary,
   },
-  vendorSubRow: {
+
+  // --- Sub-View Styles ---
+  subViewContainer: {
+    flex: 1,
+    backgroundColor: Colors.light.background,
+  },
+  subHeader: {
+    height: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#EAEFEA',
+  },
+  subHeaderTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: Colors.light.text,
+    textAlign: 'center',
+  },
+  headerSpacer: {
+    width: 40,
+  },
+  backBtn: {
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+  },
+  filterSortRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingVertical: 14,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  filterSortBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
   },
-  vendorType: {
-    fontSize: 11,
-    color: Colors.light.textSecondary,
-    backgroundColor: '#F3F4F6',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
+  filterSortText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#4B5563',
   },
-  dotSeparator: {
-    fontSize: 12,
-    color: Colors.light.textSecondary,
+  subViewScrollContent: {
+    padding: 20,
+    paddingBottom: 40,
   },
-  metadataRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: 16,
+  listContainer: {
+    gap: 12,
   },
-  metaBadge: {
+  demandDetailCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F3F4F6',
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 8,
-    gap: 4,
+    justifyContent: 'space-between',
+    borderWidth: 1.2,
+    borderColor: '#EAEFEA',
   },
-  metaBadgeText: {
-    fontSize: 11,
-    color: '#4B5563',
-    fontWeight: '600',
-  },
-  contactBtn: {
-    borderWidth: 1.5,
-    borderColor: Colors.light.primary,
-    borderRadius: 12,
-    height: 44,
+  demandCardLeft: {
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+  },
+  cropThumbBig: {
+    width: 56,
+    height: 56,
+    borderRadius: 12,
+    backgroundColor: '#F3F4F6',
+  },
+  cardCropName: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: Colors.light.text,
+  },
+  cardQtyValue: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: Colors.light.textSecondary,
+    marginTop: 2,
+  },
+  cardDateValue: {
+    fontSize: 11,
+    color: '#9CA3AF',
+    marginTop: 1,
+  },
+  cardLocValue: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: Colors.light.primary,
+    marginTop: 3,
+  },
+  productGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 16,
+    paddingBottom: 20,
+  },
+  productCard: {
+    backgroundColor: '#FFFFFF',
+    width: (width - 40 - 16) / 2, // 2 columns, subtracting horizontal padding (20*2=40) and gap (16)
+    padding: 12,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#F0F0F0',
+    height: 220,
+    justifyContent: 'space-between',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.02,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  productImageContainer: {
+    width: '100%',
+    height: 120,
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
   },
-  contactBtnUnlocked: {
-    backgroundColor: Colors.light.primary,
-    borderColor: Colors.light.primary,
+  productImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'contain',
   },
-  contactBtnIcon: {
-    marginRight: 6,
+  productInfo: {
+    alignItems: 'flex-start',
+    width: '100%',
+    marginTop: 4,
   },
-  contactBtnText: {
+  productName: {
     fontSize: 14,
+    fontWeight: '700',
+    color: '#111827',
+    marginBottom: 2,
+  },
+  productPrice: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#1F2937',
+  },
+  ratingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    marginTop: 4,
+  },
+  ratingText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#4B5563',
+  },
+  bottomCtaButton: {
+    backgroundColor: '#4F46E5',
+    height: 48,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 20,
+    marginBottom: 30,
+  },
+  bottomCtaButtonText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  serviceRowItem: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 1.2,
+    borderColor: '#EAEFEA',
+  },
+  serviceRowLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    flex: 0.72,
+  },
+  serviceIconContainer: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  serviceTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: Colors.light.text,
+  },
+  serviceDesc: {
+    fontSize: 11,
+    color: Colors.light.textSecondary,
+    marginTop: 2,
+    lineHeight: 14,
+  },
+  serviceApplyBtn: {
+    backgroundColor: Colors.light.primaryLight,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 8,
+  },
+  serviceApplyText: {
+    fontSize: 12,
     fontWeight: '700',
     color: Colors.light.primary,
   },
-  contactBtnTextUnlocked: {
-    color: '#FFFFFF',
+  noResultsText: {
+    fontSize: 14,
+    color: Colors.light.textSecondary,
+    textAlign: 'center',
+    marginTop: 40,
   },
 });

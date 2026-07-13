@@ -28,11 +28,12 @@ const ROLES = [
   { id: 'Gov. Officer', title: 'Gov. Officer', description: 'Advisories, district reports', icon: 'flag' },
   { id: 'Machinery', title: 'Machinery Owner', description: 'Rent tractors, harvesters', icon: 'construct' },
   { id: 'Insurance', title: 'Insurance Provider', description: 'Approve & settle crop claims', icon: 'shield' },
+  { id: 'Bank', title: 'Bank Representative', description: 'Approve & disburse crop loans', icon: 'card' },
 ] as const;
 
 export default function SignupScreen() {
   const [fullName, setFullName] = useState('');
-  const [selectedRole, setSelectedRole] = useState<'Farmer' | 'Village Admin' | 'FPO Admin' | 'Buyer' | 'Vendor' | 'Gov. Officer' | 'Machinery' | 'Insurance'>('Farmer');
+  const [selectedRole, setSelectedRole] = useState<'Farmer' | 'Village Admin' | 'FPO Admin' | 'Buyer' | 'Vendor' | 'Gov. Officer' | 'Machinery' | 'Insurance' | 'Bank'>('Farmer');
   const [error, setError] = useState('');
   const router = useRouter();
   const { phoneNumber, login } = useApp();

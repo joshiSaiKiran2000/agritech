@@ -93,6 +93,145 @@ export default function HomeScreen() {
   const { phoneNumber, userName, userRole, crops, villageStats } = useApp();
   const router = useRouter();
 
+  // Bank Dashboard rendering
+  if (userRole === 'Bank') {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* Bank Header */}
+          <View style={styles.fpoHeader}>
+            <View>
+              <Text style={styles.bankDashboardTitle}>Bank Dashboard</Text>
+              <Text style={styles.bankDashboardSubtitle}>Grameen Bank</Text>
+            </View>
+            <TouchableOpacity style={styles.bankNotifyBtn} onPress={() => Alert.alert("Notifications", "You have no new notifications.")}>
+              <Ionicons name="notifications-outline" size={24} color="#0F766E" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Overview Grid Section */}
+          <Text style={styles.fpoSectionTitle}>Overview</Text>
+          <View style={styles.fpoOverviewGrid}>
+            <View style={styles.fpoOverviewRow}>
+              {/* Card 1: Total Customers */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#CCFBF1' }]}>
+                  <Ionicons name="people" size={20} color="#0F766E" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Customers</Text>
+                  <Text style={styles.fpoCardValue}>1,250</Text>
+                </View>
+              </View>
+
+              {/* Card 2: Active Loans */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#CCFBF1' }]}>
+                  <Ionicons name="document-text" size={20} color="#0F766E" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Active Loans</Text>
+                  <Text style={styles.fpoCardValue}>980</Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={[styles.fpoOverviewRow, { marginTop: 12 }]}>
+              {/* Card 3: Disbursed */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#CCFBF1' }]}>
+                  <Ionicons name="cash" size={20} color="#0F766E" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Disbursed (₹)</Text>
+                  <Text style={styles.fpoCardValue}>12.5 Cr</Text>
+                </View>
+              </View>
+
+              {/* Card 4: Pending Applications */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#CCFBF1' }]}>
+                  <Ionicons name="time" size={20} color="#0F766E" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Pending Applications</Text>
+                  <Text style={styles.fpoCardValue}>120</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Loan Applications Section */}
+          <View style={styles.buyerDemandsHeader}>
+            <Text style={styles.fpoSectionTitle}>Loan Applications</Text>
+            <TouchableOpacity onPress={() => router.push('/(tabs)/loans')}>
+              <Text style={styles.bankSeeAllText}>View All</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.buyerDemandsContainer}>
+            {/* Card 1: Ramesh Kumar */}
+            <TouchableOpacity style={styles.buyerDemandRow} onPress={() => router.push('/(tabs)/loans')}>
+              <View style={[styles.bankUserAvatar, { backgroundColor: '#E0F2FE' }]}>
+                <Text style={[styles.bankAvatarTextCol, { color: '#0369A1' }]}>RK</Text>
+              </View>
+              <View style={styles.bankClaimInfo}>
+                <View style={styles.bankClaimTop}>
+                  <Text style={styles.bankHolderTitle}>Ramesh Kumar</Text>
+                  <View style={[styles.bankStatusBadge, { backgroundColor: '#FEF3C7' }]}>
+                    <Text style={[styles.bankStatusText, { color: '#D97706' }]}>Pending</Text>
+                  </View>
+                </View>
+                <View style={styles.bankClaimBottom}>
+                  <Text style={styles.bankPolicyType}>KCC Loan</Text>
+                  <Text style={styles.bankClaimAmount}>₹1,50,000</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+
+            {/* Card 2: Suresh Babu */}
+            <TouchableOpacity style={styles.buyerDemandRow} onPress={() => router.push('/(tabs)/loans')}>
+              <View style={[styles.bankUserAvatar, { backgroundColor: '#E6F4F1' }]}>
+                <Text style={[styles.bankAvatarTextCol, { color: '#0F766E' }]}>SB</Text>
+              </View>
+              <View style={styles.bankClaimInfo}>
+                <View style={styles.bankClaimTop}>
+                  <Text style={styles.bankHolderTitle}>Suresh Babu</Text>
+                  <View style={[styles.bankStatusBadge, { backgroundColor: '#D1FAE5' }]}>
+                    <Text style={[styles.bankStatusText, { color: '#059669' }]}>Approved</Text>
+                  </View>
+                </View>
+                <View style={styles.bankClaimBottom}>
+                  <Text style={styles.bankPolicyType}>Equipment Loan</Text>
+                  <Text style={styles.bankClaimAmount}>₹2,50,000</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+
+            {/* Card 3: Lakshmi Devi */}
+            <TouchableOpacity style={[styles.buyerDemandRow, { borderBottomWidth: 0 }]} onPress={() => router.push('/(tabs)/loans')}>
+              <View style={[styles.bankUserAvatar, { backgroundColor: '#E0F2FE' }]}>
+                <Text style={[styles.bankAvatarTextCol, { color: '#0369A1' }]}>LD</Text>
+              </View>
+              <View style={styles.bankClaimInfo}>
+                <View style={styles.bankClaimTop}>
+                  <Text style={styles.bankHolderTitle}>Lakshmi Devi</Text>
+                  <View style={[styles.bankStatusBadge, { backgroundColor: '#FEF3C7' }]}>
+                    <Text style={[styles.bankStatusText, { color: '#D97706' }]}>Pending</Text>
+                  </View>
+                </View>
+                <View style={styles.bankClaimBottom}>
+                  <Text style={styles.bankPolicyType}>Agriculture Loan</Text>
+                  <Text style={styles.bankClaimAmount}>₹1,00,000</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
   // Insurance Dashboard rendering
   if (userRole === 'Insurance') {
     return (
@@ -2142,6 +2281,82 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   insuranceClaimAmount: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#1F2937',
+  },
+  bankDashboardTitle: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#115E59',
+    letterSpacing: -0.5,
+  },
+  bankDashboardSubtitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#0F766E',
+    marginTop: 2,
+  },
+  bankNotifyBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#CCFBF1',
+  },
+  bankSeeAllText: {
+    fontSize: 14,
+    color: '#0F766E',
+    fontWeight: '700',
+  },
+  bankUserAvatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  bankAvatarTextCol: {
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  bankClaimInfo: {
+    flex: 1,
+  },
+  bankClaimTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  bankHolderTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  bankStatusBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  bankStatusText: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  bankClaimBottom: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  bankPolicyType: {
+    fontSize: 12,
+    color: '#6B7280',
+    fontWeight: '500',
+  },
+  bankClaimAmount: {
     fontSize: 13,
     fontWeight: '800',
     color: '#1F2937',

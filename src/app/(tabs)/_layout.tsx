@@ -16,18 +16,21 @@ export default function TabLayout() {
   const isGov = userRole === 'Gov. Officer';
   const isMachinery = userRole === 'Machinery';
   const isInsurance = userRole === 'Insurance';
+  const isBank = userRole === 'Bank';
 
   // Customize active tint colors based on role
   const activeTintColor = isBuyer ? '#D97706' : 
                           isVendor ? '#4F46E5' : 
                           isMachinery ? '#064E3B' : 
                           isInsurance ? '#E11D48' : 
+                          isBank ? '#0F766E' : 
                           themeColors.primary;
 
   const activeIconBg = isBuyer ? '#FEF3C7' : 
                        isVendor ? '#EEF2FF' : 
                        isMachinery ? '#D1FAE5' : 
                        isInsurance ? '#FFE4E6' : 
+                       isBank ? '#CCFBF1' : 
                        themeColors.primaryLight;
 
   return (
@@ -65,7 +68,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          title: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance) ? 'Dashboard' : 'Home',
+          title: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance || isBank) ? 'Dashboard' : 'Home',
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -83,8 +86,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="farmers"
         options={{
-          title: 'Farmers',
-          href: isFPO ? undefined : (null as any),
+          title: isBank ? 'Customers' : 'Farmers',
+          href: (isFPO || isBank) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -176,6 +179,25 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="loans"
+        options={{
+          title: 'Loans',
+          href: isBank ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "card" : "card-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="schemes"
         options={{
           title: 'Schemes',
@@ -255,7 +277,7 @@ export default function TabLayout() {
         name="crops"
         options={{
           title: 'Crops',
-          href: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance || isBank) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -274,7 +296,7 @@ export default function TabLayout() {
         name="market"
         options={{
           title: 'Market',
-          href: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance || isBank) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -293,7 +315,7 @@ export default function TabLayout() {
         name="reports"
         options={{
           title: 'Reports',
-          href: (isFPO || isGov || isInsurance) ? undefined : (null as any),
+          href: (isFPO || isGov || isInsurance || isBank) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -312,7 +334,7 @@ export default function TabLayout() {
         name="more"
         options={{
           title: 'More',
-          href: (isFPO || isGov || isInsurance) ? undefined : (null as any),
+          href: (isFPO || isGov || isInsurance || isBank) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -331,7 +353,7 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'Profile',
-          href: (isFPO || isGov || isInsurance) ? (null as any) : undefined,
+          href: (isFPO || isGov || isInsurance || isBank) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',

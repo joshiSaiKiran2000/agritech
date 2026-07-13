@@ -6,7 +6,8 @@ import {
   ScrollView, 
   TouchableOpacity, 
   ImageBackground,
-  Dimensions
+  Dimensions,
+  Alert
 } from 'react-native';
 import { useApp } from '@/context/AppContext';
 import { Colors } from '@/constants/theme';
@@ -19,6 +20,139 @@ const { width } = Dimensions.get('window');
 export default function HomeScreen() {
   const { phoneNumber, userName, userRole, crops, villageStats } = useApp();
   const router = useRouter();
+
+  // FPO Dashboard rendering
+  if (userRole === 'FPO Admin') {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* FPO Header */}
+          <View style={styles.fpoHeader}>
+            <View>
+              <Text style={styles.fpoTitle}>FPO Dashboard</Text>
+              <Text style={styles.fpoSubtitle}>Sahakar FPO</Text>
+            </View>
+            <TouchableOpacity style={styles.fpoNotifyBtn} onPress={() => Alert.alert("Notifications", "You have no new notifications.")}>
+              <Ionicons name="notifications-outline" size={24} color="#1F2937" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Overview Grid Section */}
+          <Text style={styles.fpoSectionTitle}>Overview</Text>
+          <View style={styles.fpoOverviewGrid}>
+            <View style={styles.fpoOverviewRow}>
+              {/* Card 1: Total Farmers */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#ECFDF5' }]}>
+                  <Ionicons name="people" size={20} color="#10B981" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Farmers</Text>
+                  <Text style={styles.fpoCardValue}>532</Text>
+                </View>
+              </View>
+
+              {/* Card 2: Total Villages */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#EFF6FF' }]}>
+                  <Ionicons name="business" size={20} color="#3B82F6" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Villages</Text>
+                  <Text style={styles.fpoCardValue}>12</Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={[styles.fpoOverviewRow, { marginTop: 12 }]}>
+              {/* Card 3: Total Area */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#ECFDF5' }]}>
+                  <Ionicons name="trending-up" size={20} color="#10B981" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Area (Acres)</Text>
+                  <Text style={styles.fpoCardValue}>1,245</Text>
+                </View>
+              </View>
+
+              {/* Card 4: Planned Production */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#EFF6FF' }]}>
+                  <Ionicons name="analytics" size={20} color="#3B82F6" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Planned Production (MT)</Text>
+                  <Text style={styles.fpoCardValue}>3,820</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Crop Overview Chart Section */}
+          <View style={styles.fpoChartHeader}>
+            <Text style={styles.fpoSectionTitle}>Crop Overview</Text>
+            <TouchableOpacity style={styles.fpoSeasonDropdown} onPress={() => Alert.alert("Season Select", "Showing plans for This Season.")}>
+              <Text style={styles.fpoSeasonText}>This Season</Text>
+              <Ionicons name="chevron-down" size={14} color="#6B7280" style={{ marginLeft: 4 }} />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.fpoChartCard}>
+            <View style={styles.chartContainer}>
+              {/* Y Axis Labels */}
+              <View style={styles.yAxisContainer}>
+                <Text style={styles.yAxisLabel}>200</Text>
+                <Text style={styles.yAxisLabel}>150</Text>
+                <Text style={styles.yAxisLabel}>100</Text>
+                <Text style={styles.yAxisLabel}>50</Text>
+                <Text style={styles.yAxisLabel}>0</Text>
+              </View>
+
+              {/* Plot Area */}
+              <View style={styles.plotArea}>
+                {/* Horizontal Grid lines */}
+                <View style={[styles.gridLine, { bottom: '0%' }]} />
+                <View style={[styles.gridLine, { bottom: '25%' }]} />
+                <View style={[styles.gridLine, { bottom: '50%' }]} />
+                <View style={[styles.gridLine, { bottom: '75%' }]} />
+                <View style={[styles.gridLine, { bottom: '100%' }]} />
+
+                {/* Bars */}
+                <View style={styles.barsContainer}>
+                  {/* Paddy */}
+                  <View style={styles.barItemCol}>
+                    <View style={[styles.barShape, { height: '85%', backgroundColor: '#3B82F6' }]} />
+                    <Text style={styles.barLabel}>Paddy</Text>
+                  </View>
+                  {/* Ragi */}
+                  <View style={styles.barItemCol}>
+                    <View style={[styles.barShape, { height: '65%', backgroundColor: '#4F46E5' }]} />
+                    <Text style={styles.barLabel}>Ragi</Text>
+                  </View>
+                  {/* Tomato */}
+                  <View style={styles.barItemCol}>
+                    <View style={[styles.barShape, { height: '40%', backgroundColor: '#EF4444' }]} />
+                    <Text style={styles.barLabel}>Tomato</Text>
+                  </View>
+                  {/* Maize */}
+                  <View style={styles.barItemCol}>
+                    <View style={[styles.barShape, { height: '30%', backgroundColor: '#10B981' }]} />
+                    <Text style={styles.barLabel}>Maize</Text>
+                  </View>
+                  {/* Others */}
+                  <View style={styles.barItemCol}>
+                    <View style={[styles.barShape, { height: '18%', backgroundColor: '#059669' }]} />
+                    <Text style={styles.barLabel}>Others</Text>
+                  </View>
+                </View>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
 
   // Get active crop plans count
   const activeCropsCount = crops.filter(c => c.status !== 'Harvested').length;
@@ -459,5 +593,166 @@ const styles = StyleSheet.create({
     color: Colors.light.textSecondary,
     fontSize: 13,
     textAlign: 'center',
+  },
+  fpoHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 20,
+    marginTop: 10,
+  },
+  fpoTitle: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#111827',
+    letterSpacing: -0.5,
+  },
+  fpoSubtitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#3B82F6',
+    marginTop: 2,
+  },
+  fpoNotifyBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E5E7EB',
+  },
+  fpoSectionTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#111827',
+    marginBottom: 12,
+  },
+  fpoOverviewGrid: {
+    marginBottom: 24,
+  },
+  fpoOverviewRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  fpoOverviewCard: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#F0F0F0',
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.01,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  fpoCardIconBg: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  fpoCardTextContent: {
+    flex: 1,
+  },
+  fpoCardLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#6B7280',
+  },
+  fpoCardValue: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#111827',
+    marginTop: 2,
+  },
+  fpoChartHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  fpoSeasonDropdown: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  fpoSeasonText: {
+    fontSize: 14,
+    color: '#6B7280',
+    fontWeight: '600',
+  },
+  fpoChartCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#F0F0F0',
+    padding: 18,
+    marginBottom: 30,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.02,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  chartContainer: {
+    flexDirection: 'row',
+    height: 220,
+  },
+  yAxisContainer: {
+    justifyContent: 'space-between',
+    alignItems: 'flex-end',
+    height: 180,
+    paddingRight: 10,
+    width: 32,
+  },
+  yAxisLabel: {
+    fontSize: 11,
+    color: '#9CA3AF',
+    fontWeight: '600',
+  },
+  plotArea: {
+    flex: 1,
+    height: 180,
+    position: 'relative',
+  },
+  gridLine: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: 1,
+    backgroundColor: '#F3F4F6',
+  },
+  barsContainer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    top: 0,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'flex-end',
+  },
+  barItemCol: {
+    alignItems: 'center',
+    width: '18%',
+    height: '100%',
+    justifyContent: 'flex-end',
+  },
+  barShape: {
+    width: 24,
+    borderRadius: 4,
+  },
+  barLabel: {
+    fontSize: 11,
+    color: '#4B5563',
+    fontWeight: '700',
+    marginTop: 8,
   },
 });

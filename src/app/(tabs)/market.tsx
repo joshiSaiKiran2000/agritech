@@ -11,7 +11,7 @@ import {
   Image
 } from 'react-native';
 import { Colors } from '@/constants/theme';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const { width } = Dimensions.get('window');
@@ -216,15 +216,15 @@ export default function MarketScreen() {
     {
       id: 'ins1',
       title: 'Crop Insurance',
-      desc: 'Protect your crops from weather risks',
+      desc: 'Protect your crops',
       iconName: 'leaf',
-      bgColor: '#E8F2ED',
-      iconColor: '#144D39'
+      bgColor: '#ECFDF5',
+      iconColor: '#10B981'
     },
     {
       id: 'ins2',
       title: 'Livestock Insurance',
-      desc: 'Protect your valuable animals',
+      desc: 'Protect your animals',
       iconName: 'paw',
       bgColor: '#FEF3C7',
       iconColor: '#D97706'
@@ -232,7 +232,7 @@ export default function MarketScreen() {
     {
       id: 'ins3',
       title: 'Health Insurance',
-      desc: 'Affordable plans for you and your family',
+      desc: 'For you and your family',
       iconName: 'heart',
       bgColor: '#E0F2FE',
       iconColor: '#0284C7'
@@ -240,10 +240,10 @@ export default function MarketScreen() {
     {
       id: 'ins4',
       title: 'PMFBY',
-      desc: 'Pradhan Mantri Fasal Bima Yojana scheme',
-      iconName: 'business',
-      bgColor: '#F3E8FF',
-      iconColor: '#7C3AED'
+      desc: 'Government Scheme',
+      iconName: 'ribbon',
+      bgColor: '#FEFCE8',
+      iconColor: '#D97706'
     }
   ];
 
@@ -646,22 +646,23 @@ export default function MarketScreen() {
         <ScrollView contentContainerStyle={styles.subViewScrollContent} showsVerticalScrollIndicator={false}>
           <View style={styles.listContainer}>
             {filtered.map((item) => (
-              <View key={item.id} style={styles.serviceRowItem}>
-                <View style={styles.serviceRowLeft}>
-                  <View style={[styles.serviceIconContainer, { backgroundColor: item.bgColor }]}>
-                    <Ionicons name={item.iconName} size={24} color={item.iconColor} />
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.serviceTitle}>{item.title}</Text>
-                    <Text style={styles.serviceDesc}>{item.desc}</Text>
-                  </View>
+              <View key={item.id} style={styles.insuranceCard}>
+                <View style={[styles.insuranceIconContainer, { backgroundColor: item.bgColor }]}>
+                  {item.id === 'ins1' && <MaterialCommunityIcons name="sprout" size={28} color={item.iconColor} />}
+                  {item.id === 'ins2' && <MaterialCommunityIcons name="cow" size={28} color={item.iconColor} />}
+                  {item.id === 'ins3' && <MaterialCommunityIcons name="medical-bag" size={28} color={item.iconColor} />}
+                  {item.id === 'ins4' && <MaterialCommunityIcons name="wheat" size={28} color={item.iconColor} />}
                 </View>
-                <TouchableOpacity 
-                  style={styles.serviceApplyBtn} 
-                  onPress={() => handleApplyAction(item.title)}
-                >
-                  <Text style={styles.serviceApplyText}>Apply Now</Text>
-                </TouchableOpacity>
+                <View style={styles.insuranceTextColumn}>
+                  <Text style={styles.insuranceTitle}>{item.title}</Text>
+                  <Text style={styles.insuranceDesc}>{item.desc}</Text>
+                  <TouchableOpacity 
+                    style={styles.insuranceApplyBtn} 
+                    onPress={() => handleApplyAction(item.title)}
+                  >
+                    <Text style={styles.insuranceApplyText}>Apply Now</Text>
+                  </TouchableOpacity>
+                </View>
               </View>
             ))}
 
@@ -1224,5 +1225,49 @@ const styles = StyleSheet.create({
     height: 6,
     backgroundColor: '#1E3A8A',
     borderRadius: 2,
+  },
+  insuranceCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 16,
+    borderWidth: 1.2,
+    borderColor: '#EAEFEA',
+    marginBottom: 4,
+  },
+  insuranceIconContainer: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  insuranceTextColumn: {
+    flex: 1,
+    alignItems: 'flex-start',
+  },
+  insuranceTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  insuranceDesc: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginTop: 2,
+    marginBottom: 8,
+  },
+  insuranceApplyBtn: {
+    backgroundColor: '#ECFDF5',
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  insuranceApplyText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#10B981',
   },
 });

@@ -5,6 +5,7 @@ import {
   View, 
   ScrollView, 
   TouchableOpacity, 
+  Image,
   ImageBackground,
   Dimensions,
   Alert
@@ -17,9 +18,141 @@ import { useRouter } from 'expo-router';
 
 const { width } = Dimensions.get('window');
 
+// Load crop assets
+const tomatoImage = require('../../../assets/images/tomato.png');
+const paddyImage = require('../../../assets/images/paddy.png');
+const ragiImage = require('../../../assets/images/ragi.png');
+
 export default function HomeScreen() {
   const { phoneNumber, userName, userRole, crops, villageStats } = useApp();
   const router = useRouter();
+
+  // Buyer Dashboard rendering
+  if (userRole === 'Buyer') {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* Buyer Header */}
+          <View style={styles.fpoHeader}>
+            <View>
+              <Text style={styles.buyerTitle}>Buyer Dashboard</Text>
+              <Text style={styles.buyerSubtitle}>Agro Foods Pvt. Ltd.</Text>
+            </View>
+            <TouchableOpacity style={styles.buyerNotifyBtn} onPress={() => Alert.alert("Notifications", "You have no new notifications.")}>
+              <Ionicons name="notifications-outline" size={24} color="#D97706" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Overview Grid Section */}
+          <Text style={styles.fpoSectionTitle}>Overview</Text>
+          <View style={styles.fpoOverviewGrid}>
+            <View style={styles.fpoOverviewRow}>
+              {/* Card 1: Total Demands */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#FEF3C7' }]}>
+                  <Ionicons name="document-text" size={20} color="#D97706" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Demands</Text>
+                  <Text style={styles.fpoCardValue}>8</Text>
+                </View>
+              </View>
+
+              {/* Card 2: Active Orders */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#FEF3C7' }]}>
+                  <Ionicons name="cube" size={20} color="#D97706" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Active Orders</Text>
+                  <Text style={styles.fpoCardValue}>5</Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={[styles.fpoOverviewRow, { marginTop: 12 }]}>
+              {/* Card 3: Total Quantity */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#FEF3C7' }]}>
+                  <Ionicons name="leaf" size={20} color="#D97706" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Quantity (MT)</Text>
+                  <Text style={styles.fpoCardValue}>125.50</Text>
+                </View>
+              </View>
+
+              {/* Card 4: Reserved */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#FEF3C7' }]}>
+                  <Ionicons name="archive" size={20} color="#D97706" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Reserved (MT)</Text>
+                  <Text style={styles.fpoCardValue}>60.30</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Recent Demands Section */}
+          <View style={styles.buyerDemandsHeader}>
+            <Text style={styles.fpoSectionTitle}>Recent Demands</Text>
+            <TouchableOpacity onPress={() => router.push('/(tabs)/demands')}>
+              <Text style={styles.buyerSeeAllText}>View All</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.buyerDemandsContainer}>
+            {/* Card 1: Tomato */}
+            <TouchableOpacity style={styles.buyerDemandRow} onPress={() => router.push('/(tabs)/demands')}>
+              <View style={[styles.buyerCropCircle, { backgroundColor: '#FEF2F2' }]}>
+                <Image source={tomatoImage} style={styles.buyerCropImg} />
+              </View>
+              <View style={styles.buyerDemandInfo}>
+                <View style={styles.buyerDemandTop}>
+                  <Text style={styles.buyerCropName}>Tomato</Text>
+                  <Text style={styles.buyerDemandLoc}>Rampura, Mandya</Text>
+                </View>
+                <Text style={styles.buyerDemandQty}>10,000 kg</Text>
+                <Text style={styles.buyerDemandDate}>By 20 Jun 2024</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Card 2: Paddy */}
+            <TouchableOpacity style={styles.buyerDemandRow} onPress={() => router.push('/(tabs)/demands')}>
+              <View style={[styles.buyerCropCircle, { backgroundColor: '#FEFCE8' }]}>
+                <Image source={paddyImage} style={styles.buyerCropImg} />
+              </View>
+              <View style={styles.buyerDemandInfo}>
+                <View style={styles.buyerDemandTop}>
+                  <Text style={styles.buyerCropName}>Paddy</Text>
+                  <Text style={styles.buyerDemandLoc}>Mandya, Karnataka</Text>
+                </View>
+                <Text style={styles.buyerDemandQty}>50,000 kg</Text>
+                <Text style={styles.buyerDemandDate}>By 25 Jun 2024</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Card 3: Ragi */}
+            <TouchableOpacity style={[styles.buyerDemandRow, { borderBottomWidth: 0 }]} onPress={() => router.push('/(tabs)/demands')}>
+              <View style={[styles.buyerCropCircle, { backgroundColor: '#FAF5F0' }]}>
+                <Image source={ragiImage} style={styles.buyerCropImg} />
+              </View>
+              <View style={styles.buyerDemandInfo}>
+                <View style={styles.buyerDemandTop}>
+                  <Text style={styles.buyerCropName}>Ragi</Text>
+                  <Text style={styles.buyerDemandLoc}>Mandya, Karnataka</Text>
+                </View>
+                <Text style={styles.buyerDemandQty}>5,000 kg</Text>
+                <Text style={styles.buyerDemandDate}>By 16 Jun 2024</Text>
+              </View>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
 
   // FPO Dashboard rendering
   if (userRole === 'FPO Admin') {
@@ -754,5 +887,102 @@ const styles = StyleSheet.create({
     color: '#4B5563',
     fontWeight: '700',
     marginTop: 8,
+  },
+  buyerTitle: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#78350F',
+    letterSpacing: -0.5,
+  },
+  buyerSubtitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#D97706',
+    marginTop: 2,
+  },
+  buyerNotifyBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#FEF3C7',
+  },
+  buyerDemandsHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  buyerSeeAllText: {
+    fontSize: 14,
+    color: '#D97706',
+    fontWeight: '700',
+  },
+  buyerDemandsContainer: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#F0F0F0',
+    padding: 10,
+    marginBottom: 30,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.02,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  buyerDemandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+    gap: 12,
+  },
+  buyerCropCircle: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
+  },
+  buyerCropImg: {
+    width: 34,
+    height: 34,
+    resizeMode: 'contain',
+  },
+  buyerDemandInfo: {
+    flex: 1,
+  },
+  buyerDemandTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  buyerCropName: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  buyerDemandLoc: {
+    fontSize: 12,
+    color: '#6B7280',
+    fontWeight: '500',
+  },
+  buyerDemandQty: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#1F2937',
+    marginTop: 2,
+  },
+  buyerDemandDate: {
+    fontSize: 11,
+    color: '#9CA3AF',
+    marginTop: 1,
   },
 });

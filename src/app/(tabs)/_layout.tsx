@@ -11,12 +11,17 @@ export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const { userRole } = useApp();
   const isFPO = userRole === 'FPO Admin';
+  const isBuyer = userRole === 'Buyer';
+
+  // Customized active tint color for Buyer role (orange theme)
+  const activeTintColor = isBuyer ? '#D97706' : themeColors.primary;
+  const activeIconBg = isBuyer ? '#FEF3C7' : themeColors.primaryLight;
 
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: themeColors.primary,
+        tabBarActiveTintColor: activeTintColor,
         tabBarInactiveTintColor: themeColors.textSecondary,
         tabBarButton: (props) => (
           <Pressable
@@ -47,7 +52,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          title: isFPO ? 'Dashboard' : 'Home',
+          title: (isFPO || isBuyer) ? 'Dashboard' : 'Home',
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -55,9 +60,9 @@ export default function TabLayout() {
               width: 52,
               height: 30,
               borderRadius: 16,
-              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+              backgroundColor: focused ? activeIconBg : 'transparent',
             }}>
-              <Ionicons name={focused ? "home" : "home-outline"} size={20} color={focused ? themeColors.primary : color} />
+              <Ionicons name={focused ? "home" : "home-outline"} size={20} color={focused ? activeTintColor : color} />
             </View>
           ),
         }}
@@ -74,9 +79,66 @@ export default function TabLayout() {
               width: 52,
               height: 30,
               borderRadius: 16,
-              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+              backgroundColor: focused ? activeIconBg : 'transparent',
             }}>
-              <Ionicons name={focused ? "people" : "people-outline"} size={20} color={focused ? themeColors.primary : color} />
+              <Ionicons name={focused ? "people" : "people-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="demands"
+        options={{
+          title: 'Demands',
+          href: isBuyer ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "document-text" : "document-text-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="orders"
+        options={{
+          title: 'Orders',
+          href: isBuyer ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "cube" : "cube-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="messages"
+        options={{
+          title: 'Messages',
+          href: isBuyer ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "chatbubbles" : "chatbubbles-outline"} size={20} color={focused ? activeTintColor : color} />
             </View>
           ),
         }}
@@ -85,6 +147,7 @@ export default function TabLayout() {
         name="crops"
         options={{
           title: 'Crops',
+          href: (isFPO || isBuyer) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -92,9 +155,9 @@ export default function TabLayout() {
               width: 52,
               height: 30,
               borderRadius: 16,
-              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+              backgroundColor: focused ? activeIconBg : 'transparent',
             }}>
-              <Ionicons name={focused ? "leaf" : "leaf-outline"} size={20} color={focused ? themeColors.primary : color} />
+              <Ionicons name={focused ? "leaf" : "leaf-outline"} size={20} color={focused ? activeTintColor : color} />
             </View>
           ),
         }}
@@ -103,7 +166,7 @@ export default function TabLayout() {
         name="market"
         options={{
           title: 'Market',
-          href: isFPO ? (null as any) : undefined,
+          href: (isFPO || isBuyer) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -111,9 +174,9 @@ export default function TabLayout() {
               width: 52,
               height: 30,
               borderRadius: 16,
-              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+              backgroundColor: focused ? activeIconBg : 'transparent',
             }}>
-              <Ionicons name={focused ? "cart" : "cart-outline"} size={20} color={focused ? themeColors.primary : color} />
+              <Ionicons name={focused ? "cart" : "cart-outline"} size={20} color={focused ? activeTintColor : color} />
             </View>
           ),
         }}
@@ -130,9 +193,9 @@ export default function TabLayout() {
               width: 52,
               height: 30,
               borderRadius: 16,
-              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+              backgroundColor: focused ? activeIconBg : 'transparent',
             }}>
-              <Ionicons name={focused ? "document-text" : "document-text-outline"} size={20} color={focused ? themeColors.primary : color} />
+              <Ionicons name={focused ? "document-text" : "document-text-outline"} size={20} color={focused ? activeTintColor : color} />
             </View>
           ),
         }}
@@ -149,9 +212,9 @@ export default function TabLayout() {
               width: 52,
               height: 30,
               borderRadius: 16,
-              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+              backgroundColor: focused ? activeIconBg : 'transparent',
             }}>
-              <Ionicons name={focused ? "ellipsis-horizontal" : "ellipsis-horizontal-outline"} size={20} color={focused ? themeColors.primary : color} />
+              <Ionicons name={focused ? "ellipsis-horizontal" : "ellipsis-horizontal-outline"} size={20} color={focused ? activeTintColor : color} />
             </View>
           ),
         }}
@@ -168,9 +231,9 @@ export default function TabLayout() {
               width: 52,
               height: 30,
               borderRadius: 16,
-              backgroundColor: focused ? themeColors.primaryLight : 'transparent',
+              backgroundColor: focused ? activeIconBg : 'transparent',
             }}>
-              <Ionicons name={focused ? "person" : "person-outline"} size={20} color={focused ? themeColors.primary : color} />
+              <Ionicons name={focused ? "person" : "person-outline"} size={20} color={focused ? activeTintColor : color} />
             </View>
           ),
         }}

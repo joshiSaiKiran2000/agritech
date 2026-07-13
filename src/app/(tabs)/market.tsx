@@ -653,7 +653,7 @@ export default function MarketScreen() {
                   {item.id === 'ins1' && <MaterialCommunityIcons name="sprout" size={28} color={item.iconColor} />}
                   {item.id === 'ins2' && <MaterialCommunityIcons name="cow" size={28} color={item.iconColor} />}
                   {item.id === 'ins3' && <MaterialCommunityIcons name="medical-bag" size={28} color={item.iconColor} />}
-                  {item.id === 'ins4' && <MaterialCommunityIcons name="wheat" size={28} color={item.iconColor} />}
+                  {item.id === 'ins4' && <MaterialCommunityIcons name="sprout" size={28} color={item.iconColor} />}
                 </View>
                 <View style={styles.insuranceTextColumn}>
                   <Text style={styles.insuranceTitle}>{item.title}</Text>

@@ -106,7 +106,7 @@ export default function SignupScreen() {
                         ]}>
                           <Ionicons 
                             name={role.icon as any} 
-                            size={16} 
+                            size={18} 
                             color={isSelected ? '#FFFFFF' : Colors.light.primary} 
                           />
                         </View>
@@ -218,9 +218,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
     borderColor: '#E5E7EB',
-    borderRadius: 12,
-    padding: 10,
-    height: 96,
+    borderRadius: 14,
+    padding: 12,
+    height: 108,
     justifyContent: 'space-between',
   },
   cardSelected: {
@@ -228,9 +228,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.primaryLight,
   },
   iconContainer: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
+    width: 32,
+    height: 32,
+    borderRadius: 8,
     backgroundColor: '#F3F4F6',
     justifyContent: 'center',
     alignItems: 'center',
@@ -239,16 +239,16 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.light.primary,
   },
   cardTitle: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '700',
     color: Colors.light.text,
     marginTop: 2,
   },
   cardDesc: {
-    fontSize: 10,
+    fontSize: 10.5,
     color: Colors.light.textSecondary,
     marginTop: 2,
-    lineHeight: 12,
+    lineHeight: 13,
   },
   button: {
     backgroundColor: Colors.light.primary,

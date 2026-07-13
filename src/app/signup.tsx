@@ -9,7 +9,8 @@ import {
   Platform,
   TouchableWithoutFeedback,
   Keyboard,
-  Dimensions
+  Dimensions,
+  ScrollView
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useApp } from '@/context/AppContext';
@@ -63,7 +64,11 @@ export default function SignupScreen() {
           style={styles.container}
         >
           <View style={styles.content}>
-            <View>
+            <ScrollView 
+              showsVerticalScrollIndicator={false}
+              style={{ flex: 1 }}
+              contentContainerStyle={{ paddingBottom: 16 }}
+            >
               {/* Header */}
               <View style={styles.headerContainer}>
                 <Text style={styles.title}>Complete signup</Text>
@@ -129,11 +134,11 @@ export default function SignupScreen() {
                   })}
                 </View>
               </View>
-            </View>
+            </ScrollView>
 
             {/* Create Account Button */}
             <TouchableOpacity 
-              style={styles.button}
+              style={[styles.button, { marginTop: 10 }]}
               onPress={handleCreateAccount}
               activeOpacity={0.9}
             >

@@ -16,7 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
 export default function ProfileScreen() {
-  const { phoneNumber, logout, crops } = useApp();
+  const { phoneNumber, userName, userRole, logout, crops } = useApp();
   const router = useRouter();
 
   const handleLogout = () => {
@@ -46,14 +46,25 @@ export default function ProfileScreen() {
         <View style={styles.profileHeaderCard}>
           <View style={styles.profileAvatarRow}>
             <View style={styles.avatarContainer}>
-              <Ionicons name="person" size={44} color={Colors.light.primary} />
+              <Ionicons 
+                name={
+                  userRole === 'Farmer' ? 'leaf' :
+                  userRole === 'Village Admin' ? 'shield-checkmark' :
+                  userRole === 'FPO Admin' ? 'business' :
+                  userRole === 'Buyer' ? 'cart' :
+                  userRole === 'Vendor' ? 'storefront' :
+                  userRole === 'Gov. Officer' ? 'flag' : 'person'
+                } 
+                size={44} 
+                color={Colors.light.primary} 
+              />
             </View>
             <View>
-              <Text style={styles.farmerName}>Ramrao Patil</Text>
+              <Text style={styles.farmerName}>{userName || 'Ramrao Patil'}</Text>
               <Text style={styles.farmerPhone}>+91 {phoneNumber || '9999999999'}</Text>
               <View style={styles.verifiedBadge}>
                 <Ionicons name="checkmark-circle" size={14} color="#059669" />
-                <Text style={styles.verifiedText}>Verified Farmer</Text>
+                <Text style={styles.verifiedText}>Verified {userRole || 'Farmer'}</Text>
               </View>
             </View>
           </View>

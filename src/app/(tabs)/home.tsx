@@ -17,7 +17,7 @@ import { useRouter } from 'expo-router';
 const { width } = Dimensions.get('window');
 
 export default function HomeScreen() {
-  const { phoneNumber, crops, villageStats } = useApp();
+  const { phoneNumber, userName, userRole, crops, villageStats } = useApp();
   const router = useRouter();
 
   // Get active crop plans count
@@ -31,7 +31,7 @@ export default function HomeScreen() {
         {/* Top Header */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.welcomeText}>Hello Farmer 👋</Text>
+            <Text style={styles.welcomeText}>Hello {userName || 'Farmer'} 👋</Text>
             <Text style={styles.phoneText}>+91 {phoneNumber || '9999999999'}</Text>
           </View>
           <TouchableOpacity style={styles.profileBadge} onPress={() => router.push('/(tabs)/profile')}>

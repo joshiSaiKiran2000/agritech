@@ -19,8 +19,10 @@ export interface CropPlan {
 interface AppContextProps {
   isLoggedIn: boolean;
   phoneNumber: string;
+  userName: string;
+  userRole: string;
   setPhoneNumber: (num: string) => void;
-  login: (phone: string) => void;
+  login: (phone: string, name?: string, role?: string) => void;
   logout: () => void;
   crops: CropPlan[];
   addCropPlan: (plan: Omit<CropPlan, 'id' | 'sowingDateStr' | 'harvestDateStr'>) => void;
@@ -51,6 +53,8 @@ const formatDate = (date: Date) => {
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [phoneNumber, setPhoneNumberState] = useState('');
+  const [userName, setUserName] = useState('');
+  const [userRole, setUserRole] = useState('');
   
   // Initial seed crop plan (from mockup screenshot: Wheat, 1 acre, expected 4000 kg, sowing 13 Jul 2026, harvest 10 Nov 2026)
   const [crops, setCrops] = useState<CropPlan[]>([
@@ -75,14 +79,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setPhoneNumberState(num);
   };
 
-  const login = (phone: string) => {
+  const login = (phone: string, name?: string, role?: string) => {
     setPhoneNumberState(phone);
+    if (name) setUserName(name);
+    if (role) setUserRole(role);
     setIsLoggedIn(true);
   };
 
   const logout = () => {
     setIsLoggedIn(false);
     setPhoneNumberState('');
+    setUserName('');
+    setUserRole('');
   };
 
   const addCropPlan = (newPlan: Omit<CropPlan, 'id' | 'sowingDateStr' | 'harvestDateStr'>) => {
@@ -243,6 +251,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       value={{
         isLoggedIn,
         phoneNumber,
+        userName,
+        userRole,
         setPhoneNumber,
         login,
         logout,

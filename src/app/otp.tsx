@@ -43,9 +43,8 @@ export default function OtpScreen() {
       return;
     }
     setError('');
-    login(phoneNumber);
-    // Navigate to tabs
-    router.replace('/(tabs)/home');
+    // Navigate to signup screen to complete profile details
+    router.replace('/signup');
   };
 
   const handleResend = () => {

@@ -13,6 +13,7 @@ export default function TabLayout() {
   const isFPO = userRole === 'FPO Admin';
   const isBuyer = userRole === 'Buyer';
   const isVendor = userRole === 'Vendor';
+  const isGov = userRole === 'Gov. Officer';
 
   // Customize active tint colors based on role
   const activeTintColor = isBuyer ? '#D97706' : (isVendor ? '#4F46E5' : themeColors.primary);
@@ -53,7 +54,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          title: (isFPO || isBuyer || isVendor) ? 'Dashboard' : 'Home',
+          title: (isFPO || isBuyer || isVendor || isGov) ? 'Dashboard' : 'Home',
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -126,6 +127,44 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="schemes"
+        options={{
+          title: 'Schemes',
+          href: isGov ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "folder" : "folder-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="alerts"
+        options={{
+          title: 'Alerts',
+          href: isGov ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "notifications" : "notifications-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="orders"
         options={{
           title: 'Orders',
@@ -167,7 +206,7 @@ export default function TabLayout() {
         name="crops"
         options={{
           title: 'Crops',
-          href: (isFPO || isBuyer || isVendor) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor || isGov) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -186,7 +225,7 @@ export default function TabLayout() {
         name="market"
         options={{
           title: 'Market',
-          href: (isFPO || isBuyer || isVendor) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor || isGov) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -205,7 +244,7 @@ export default function TabLayout() {
         name="reports"
         options={{
           title: 'Reports',
-          href: isFPO ? undefined : (null as any),
+          href: (isFPO || isGov) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -224,7 +263,7 @@ export default function TabLayout() {
         name="more"
         options={{
           title: 'More',
-          href: isFPO ? undefined : (null as any),
+          href: (isFPO || isGov) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -243,7 +282,7 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'Profile',
-          href: isFPO ? (null as any) : undefined,
+          href: (isFPO || isGov) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',

@@ -26,9 +26,215 @@ const paddySeedsImage = require('../../../assets/images/paddy_seeds.png');
 const ureaImage = require('../../../assets/images/urea.png');
 const dapImage = require('../../../assets/images/dap.png');
 
+interface Point {
+  x: number;
+  y: number;
+}
+
+const TrendLine = ({ points, color }: { points: Point[]; color: string }) => {
+  const lines = [];
+  for (let i = 0; i < points.length - 1; i++) {
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    
+    const dx = p2.x - p1.x;
+    const dy = p2.y - p1.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    
+    // Angle in radians
+    const angleRad = Math.atan2(dy, dx);
+    const angleDeg = (angleRad * 180) / Math.PI;
+    
+    const midX = (p1.x + p2.x) / 2;
+    const midY = (p1.y + p2.y) / 2;
+    
+    lines.push(
+      <View
+        key={`line-${i}`}
+        style={{
+          position: 'absolute',
+          left: midX - distance / 2,
+          bottom: midY - 1,
+          width: distance,
+          height: 2,
+          backgroundColor: color,
+          transform: [{ rotate: `${angleDeg}deg` }],
+        }}
+      />
+    );
+  }
+  
+  return (
+    <>
+      {lines}
+      {points.map((p, idx) => (
+        <View
+          key={`point-${idx}`}
+          style={{
+            position: 'absolute',
+            left: p.x - 4,
+            bottom: p.y - 4,
+            width: 8,
+            height: 8,
+            borderRadius: 4,
+            backgroundColor: color,
+            borderWidth: 1.5,
+            borderColor: '#FFFFFF',
+          }}
+        />
+      ))}
+    </>
+  );
+};
+
 export default function HomeScreen() {
   const { phoneNumber, userName, userRole, crops, villageStats } = useApp();
   const router = useRouter();
+
+  // Gov. Officer Dashboard rendering
+  if (userRole === 'Gov. Officer') {
+    const plotWidth = width - 84;
+    const plotHeight = 150;
+    
+    const xCoords = [20, 20 + (plotWidth - 40) * 0.25, 20 + (plotWidth - 40) * 0.5, 20 + (plotWidth - 40) * 0.75, plotWidth - 20];
+    
+    const paddyPoints = [10, 26, 20, 27, 32].map((v, i) => ({ x: xCoords[i], y: (v / 40) * plotHeight }));
+    const ragiPoints = [4, 8, 10, 8, 11].map((v, i) => ({ x: xCoords[i], y: (v / 40) * plotHeight }));
+    const maizePoints = [9, 15, 9, 19, 22].map((v, i) => ({ x: xCoords[i], y: (v / 40) * plotHeight }));
+
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* Government Header */}
+          <View style={styles.fpoHeader}>
+            <View>
+              <Text style={styles.govTitle}>Government Dashboard</Text>
+              <Text style={styles.govSubtitle}>Agriculture Dept.</Text>
+            </View>
+            <TouchableOpacity style={styles.govNotifyBtn} onPress={() => Alert.alert("Notifications", "You have no new notifications.")}>
+              <Ionicons name="notifications-outline" size={24} color="#10B981" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Overview Grid Section */}
+          <Text style={styles.fpoSectionTitle}>Overview</Text>
+          <View style={styles.fpoOverviewGrid}>
+            <View style={styles.fpoOverviewRow}>
+              {/* Card 1: Total Farmers */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#ECFDF5' }]}>
+                  <Ionicons name="people" size={20} color="#10B981" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Farmers</Text>
+                  <Text style={styles.fpoCardValue}>25,430</Text>
+                </View>
+              </View>
+
+              {/* Card 2: Total Villages */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#ECFDF5' }]}>
+                  <Ionicons name="location" size={20} color="#10B981" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Villages</Text>
+                  <Text style={styles.fpoCardValue}>324</Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={[styles.fpoOverviewRow, { marginTop: 12 }]}>
+              {/* Card 3: Total Area */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#ECFDF5' }]}>
+                  <Ionicons name="trending-up" size={20} color="#10B981" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Area (Acres)</Text>
+                  <Text style={styles.fpoCardValue}>45,230</Text>
+                </View>
+              </View>
+
+              {/* Card 4: Active Schemes */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#ECFDF5' }]}>
+                  <Ionicons name="shield-checkmark" size={20} color="#10B981" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Active Schemes</Text>
+                  <Text style={styles.fpoCardValue}>12</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Crop Trend Chart Section */}
+          <View style={styles.fpoChartHeader}>
+            <Text style={styles.fpoSectionTitle}>Crop Trend</Text>
+            <TouchableOpacity style={styles.fpoSeasonDropdown} onPress={() => Alert.alert("Season Select", "Showing trends for This Season.")}>
+              <Text style={styles.fpoSeasonText}>This Season</Text>
+              <Ionicons name="chevron-down" size={14} color="#6B7280" style={{ marginLeft: 4 }} />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.fpoChartCard}>
+            {/* Chart Legend */}
+            <View style={styles.govLegendRow}>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: '#3B82F6' }]} />
+                <Text style={styles.legendText}>Paddy</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: '#F59E0B' }]} />
+                <Text style={styles.legendText}>Ragi</Text>
+              </View>
+              <View style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: '#10B981' }]} />
+                <Text style={styles.legendText}>Maize</Text>
+              </View>
+            </View>
+
+            <View style={styles.chartContainer}>
+              {/* Y Axis Labels */}
+              <View style={styles.yAxisContainer}>
+                <Text style={styles.yAxisLabel}>40</Text>
+                <Text style={styles.yAxisLabel}>30</Text>
+                <Text style={styles.yAxisLabel}>20</Text>
+                <Text style={styles.yAxisLabel}>10</Text>
+                <Text style={styles.yAxisLabel}>0</Text>
+              </View>
+
+              {/* Plot Area */}
+              <View style={[styles.plotArea, { height: plotHeight }]}>
+                {/* Horizontal Grid lines */}
+                <View style={[styles.gridLine, { bottom: '0%' }]} />
+                <View style={[styles.gridLine, { bottom: '25%' }]} />
+                <View style={[styles.gridLine, { bottom: '50%' }]} />
+                <View style={[styles.gridLine, { bottom: '75%' }]} />
+                <View style={[styles.gridLine, { bottom: '100%' }]} />
+
+                {/* Trend Lines */}
+                <TrendLine points={paddyPoints} color="#3B82F6" />
+                <TrendLine points={ragiPoints} color="#F59E0B" />
+                <TrendLine points={maizePoints} color="#10B981" />
+              </View>
+            </View>
+
+            {/* X Axis Labels */}
+            <View style={[styles.xAxisContainer, { marginLeft: 32 }]}>
+              <Text style={styles.xAxisLabel}>May</Text>
+              <Text style={styles.xAxisLabel}>Jun</Text>
+              <Text style={styles.xAxisLabel}>Jul</Text>
+              <Text style={styles.xAxisLabel}>Aug</Text>
+              <Text style={styles.xAxisLabel}>Sep</Text>
+            </View>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
+
 
   // Vendor Dashboard rendering
   if (userRole === 'Vendor') {
@@ -1176,5 +1382,61 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: '#9CA3AF',
     marginTop: 1,
+  },
+  govTitle: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#064E3B',
+    letterSpacing: -0.5,
+  },
+  govSubtitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#10B981',
+    marginTop: 2,
+  },
+  govNotifyBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#D1FAE5',
+  },
+  govLegendRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: 16,
+    marginBottom: 16,
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  legendDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  legendText: {
+    fontSize: 12,
+    color: '#4B5563',
+    fontWeight: '700',
+  },
+  xAxisContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 10,
+    paddingHorizontal: 8,
+  },
+  xAxisLabel: {
+    fontSize: 11,
+    color: '#9CA3AF',
+    fontWeight: '700',
+    textAlign: 'center',
+    width: 36,
   },
 });

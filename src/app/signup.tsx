@@ -41,8 +41,15 @@ export default function SignupScreen() {
       return;
     }
     setError('');
-    login(phoneNumber, fullName.trim(), selectedRole);
-    router.replace('/(tabs)/home');
+    
+    if (selectedRole === 'Farmer') {
+      // Redirect Farmer to secondary registration form
+      router.push(`/farmer-registration?name=${encodeURIComponent(fullName.trim())}`);
+    } else {
+      // Log in other roles directly
+      login(phoneNumber, fullName.trim(), selectedRole);
+      router.replace('/(tabs)/home');
+    }
   };
 
   return (

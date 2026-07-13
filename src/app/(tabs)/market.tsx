@@ -315,10 +315,6 @@ export default function MarketScreen() {
         {/* Marketplace Title */}
         <View style={styles.header}>
           <Text style={styles.headerTitle}>Marketplace</Text>
-          <View style={styles.locationContainer}>
-            <Ionicons name="location-sharp" size={14} color={Colors.light.primary} />
-            <Text style={styles.locationText}>Rampura Village</Text>
-          </View>
         </View>
 
         {/* Search Bar */}
@@ -338,77 +334,83 @@ export default function MarketScreen() {
         {/* Category Grid */}
         <View style={styles.gridSection}>
           <View style={styles.categoryGrid}>
-            {/* Category: Buyer Demand */}
-            <TouchableOpacity 
-              style={styles.categoryCard} 
-              onPress={() => setCurrentScreen('buyer_demands')}
-              activeOpacity={0.8}
-            >
-              <View style={[styles.categoryIconContainer, { backgroundColor: '#FFFBEB' }]}>
-                <Ionicons name="document-text" size={22} color="#D97706" />
-              </View>
-              <Text style={styles.categoryText}>Buyer Demand</Text>
-            </TouchableOpacity>
+            {/* First Row: 3 items */}
+            <View style={styles.categoryRow}>
+              {/* Category: Buyer Demand */}
+              <TouchableOpacity 
+                style={styles.categoryCard} 
+                onPress={() => setCurrentScreen('buyer_demands')}
+                activeOpacity={0.8}
+              >
+                <View style={[styles.categoryIconContainer, { backgroundColor: '#FFFBEB' }]}>
+                  <Ionicons name="document-text" size={22} color="#D97706" />
+                </View>
+                <Text style={styles.categoryText}>Buyer Demand</Text>
+              </TouchableOpacity>
 
-            {/* Category: Vendor Supplies */}
-            <TouchableOpacity 
-              style={styles.categoryCard} 
-              onPress={() => setCurrentScreen('vendor_supplies')}
-              activeOpacity={0.8}
-            >
-              <View style={[styles.categoryIconContainer, { backgroundColor: '#F5F3FF' }]}>
-                <Ionicons name="storefront" size={22} color="#7C3AED" />
-              </View>
-              <Text style={styles.categoryText}>Vendor Supplies</Text>
-            </TouchableOpacity>
+              {/* Category: Vendor Supplies */}
+              <TouchableOpacity 
+                style={styles.categoryCard} 
+                onPress={() => setCurrentScreen('vendor_supplies')}
+                activeOpacity={0.8}
+              >
+                <View style={[styles.categoryIconContainer, { backgroundColor: '#F5F3FF' }]}>
+                  <Ionicons name="storefront" size={22} color="#7C3AED" />
+                </View>
+                <Text style={styles.categoryText}>Vendor Supplies</Text>
+              </TouchableOpacity>
 
-            {/* Category: Machinery Rental */}
-            <TouchableOpacity 
-              style={styles.categoryCard} 
-              onPress={() => setCurrentScreen('machinery_rental')}
-              activeOpacity={0.8}
-            >
-              <View style={[styles.categoryIconContainer, { backgroundColor: '#FFF5F5' }]}>
-                <Ionicons name="construct" size={22} color="#E53E3E" />
-              </View>
-              <Text style={styles.categoryText}>Machinery Rental</Text>
-            </TouchableOpacity>
+              {/* Category: Machinery Rental */}
+              <TouchableOpacity 
+                style={styles.categoryCard} 
+                onPress={() => setCurrentScreen('machinery_rental')}
+                activeOpacity={0.8}
+              >
+                <View style={[styles.categoryIconContainer, { backgroundColor: '#FFF5F5' }]}>
+                  <Ionicons name="construct" size={22} color="#E53E3E" />
+                </View>
+                <Text style={styles.categoryText}>Machinery Rental</Text>
+              </TouchableOpacity>
+            </View>
 
-            {/* Category: Insurance */}
-            <TouchableOpacity 
-              style={styles.categoryCard} 
-              onPress={() => setCurrentScreen('insurance')}
-              activeOpacity={0.8}
-            >
-              <View style={[styles.categoryIconContainer, { backgroundColor: '#ECFDF5' }]}>
-                <Ionicons name="shield-checkmark" size={22} color="#059669" />
-              </View>
-              <Text style={styles.categoryText}>Insurance</Text>
-            </TouchableOpacity>
+            {/* Second Row: Remaining 3 items */}
+            <View style={styles.categoryRow}>
+              {/* Category: Insurance */}
+              <TouchableOpacity 
+                style={styles.categoryCard} 
+                onPress={() => setCurrentScreen('insurance')}
+                activeOpacity={0.8}
+              >
+                <View style={[styles.categoryIconContainer, { backgroundColor: '#ECFDF5' }]}>
+                  <Ionicons name="shield-checkmark" size={22} color="#059669" />
+                </View>
+                <Text style={styles.categoryText}>Insurance</Text>
+              </TouchableOpacity>
 
-            {/* Category: Banks */}
-            <TouchableOpacity 
-              style={styles.categoryCard} 
-              onPress={() => setCurrentScreen('banks')}
-              activeOpacity={0.8}
-            >
-              <View style={[styles.categoryIconContainer, { backgroundColor: '#EFF6FF' }]}>
-                <Ionicons name="card" size={22} color="#2563EB" />
-              </View>
-              <Text style={styles.categoryText}>Banks</Text>
-            </TouchableOpacity>
+              {/* Category: Banks */}
+              <TouchableOpacity 
+                style={styles.categoryCard} 
+                onPress={() => setCurrentScreen('banks')}
+                activeOpacity={0.8}
+              >
+                <View style={[styles.categoryIconContainer, { backgroundColor: '#EFF6FF' }]}>
+                  <Ionicons name="card" size={22} color="#2563EB" />
+                </View>
+                <Text style={styles.categoryText}>Banks</Text>
+              </TouchableOpacity>
 
-            {/* Category: All Categories */}
-            <TouchableOpacity 
-              style={styles.categoryCard} 
-              onPress={() => Alert.alert("Categories", "No additional categories available currently.")}
-              activeOpacity={0.8}
-            >
-              <View style={[styles.categoryIconContainer, { backgroundColor: '#F3F4F6' }]}>
-                <Ionicons name="grid" size={22} color="#4B5563" />
-              </View>
-              <Text style={styles.categoryText}>All Categories</Text>
-            </TouchableOpacity>
+              {/* Category: All Categories */}
+              <TouchableOpacity 
+                style={styles.categoryCard} 
+                onPress={() => Alert.alert("Categories", "No additional categories available currently.")}
+                activeOpacity={0.8}
+              >
+                <View style={[styles.categoryIconContainer, { backgroundColor: '#F3F4F6' }]}>
+                  <Ionicons name="grid" size={22} color="#4B5563" />
+                </View>
+                <Text style={styles.categoryText}>All Categories</Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
 
@@ -800,8 +802,10 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   categoryGrid: {
+    gap: 12,
+  },
+  categoryRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: 12,
   },
   categoryCard: {

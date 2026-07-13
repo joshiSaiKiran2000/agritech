@@ -25,6 +25,8 @@ const ragiImage = require('../../../assets/images/ragi.png');
 const paddySeedsImage = require('../../../assets/images/paddy_seeds.png');
 const ureaImage = require('../../../assets/images/urea.png');
 const dapImage = require('../../../assets/images/dap.png');
+const tractorImg = require('../../../assets/images/tractor.png');
+const harvesterImg = require('../../../assets/images/harvester.png');
 
 interface Point {
   x: number;
@@ -90,6 +92,223 @@ const TrendLine = ({ points, color }: { points: Point[]; color: string }) => {
 export default function HomeScreen() {
   const { phoneNumber, userName, userRole, crops, villageStats } = useApp();
   const router = useRouter();
+
+  // Machinery Owner Dashboard rendering
+  if (userRole === 'Machinery') {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        {/* Machinery Header */}
+        <View style={styles.machineryHeader}>
+          <View style={styles.machineryHeaderLeft}>
+            <View style={styles.machineryAvatar}>
+              <Text style={styles.machineryAvatarText}>KS</Text>
+            </View>
+            <View>
+              <Text style={styles.machineryWelcome}>Welcome, K. Siva Reddy</Text>
+              <Text style={styles.machinerySubTitle}>Owner, Nalgonda CHC</Text>
+            </View>
+          </View>
+          <TouchableOpacity style={styles.machineryNotifyBtn} onPress={() => Alert.alert("Notifications", "You have 3 pending alerts.")}>
+            <Ionicons name="notifications-outline" size={24} color="#FFFFFF" />
+            <View style={styles.machineryNotifyBadge} />
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* Earnings Card */}
+          <View style={styles.earningsCard}>
+            <Text style={styles.earningsLabel}>Today's Earnings: </Text>
+            <Text style={styles.earningsValue}>₹18,950</Text>
+            <Ionicons name="trending-up" size={20} color="#10B981" style={{ marginLeft: 6 }} />
+          </View>
+
+          {/* Overview Grid Section */}
+          <View style={styles.fpoOverviewGrid}>
+            <View style={styles.fpoOverviewRow}>
+              {/* Card 1: Total Assets */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Assets: 14</Text>
+                  <Text style={{ fontSize: 11, color: '#6B7280', fontWeight: '600', marginTop: 4 }}>
+                    Tractors, Harvesters
+                  </Text>
+                </View>
+                {/* 85% Circle progress */}
+                <View style={styles.progressRing}>
+                  <Text style={styles.progressText}>85%</Text>
+                </View>
+              </View>
+
+              {/* Card 2: Deployed Now */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Deployed Now: 12</Text>
+                  <Text style={{ fontSize: 11, color: '#6B7280', fontWeight: '600', marginTop: 4 }}>
+                    Machines currently on fields
+                  </Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={[styles.fpoOverviewRow, { marginTop: 12 }]}>
+              {/* Card 3: Idle Assets */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Idle Assets: 1</Text>
+                  <Text style={{ fontSize: 11, color: '#6B7280', fontWeight: '600', marginTop: 4 }}>
+                    Available for rent
+                  </Text>
+                </View>
+                <View style={[styles.legendDot, { backgroundColor: '#F59E0B', width: 10, height: 10 }]} />
+              </View>
+
+              {/* Card 4: In Maintenance */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>In Maintenance: 1</Text>
+                  <Text style={{ fontSize: 11, color: '#6B7280', fontWeight: '600', marginTop: 4 }}>
+                    Service icon
+                  </Text>
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <View style={[styles.legendDot, { backgroundColor: '#EF4444', width: 10, height: 10 }]} />
+                  <Ionicons name="construct" size={16} color="#EF4444" />
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Action Buttons Row */}
+          <View style={styles.machineryActionsRow}>
+            {/* Button 1: Add New Machine */}
+            <TouchableOpacity style={styles.machineryActionBtn} onPress={() => Alert.alert("Add Machine", "Add machinery form.")}>
+              <View style={styles.machineryActionIconCircle}>
+                <Ionicons name="add" size={20} color="#064E3B" />
+              </View>
+              <Text style={styles.machineryActionText}>Add New Machine</Text>
+            </TouchableOpacity>
+
+            {/* Button 2: Manage Drivers */}
+            <TouchableOpacity style={styles.machineryActionBtn} onPress={() => Alert.alert("Manage Drivers", "Driver database management.")}>
+              <View style={styles.machineryActionIconCircle}>
+                <Ionicons name="people" size={20} color="#064E3B" />
+              </View>
+              <Text style={styles.machineryActionText}>Manage Drivers</Text>
+            </TouchableOpacity>
+
+            {/* Button 3: Track Fleet */}
+            <TouchableOpacity style={styles.machineryActionBtn} onPress={() => Alert.alert("Track Fleet", "Live GPS tracking map.")}>
+              <View style={styles.machineryActionIconCircle}>
+                <Ionicons name="navigate" size={20} color="#064E3B" />
+              </View>
+              <Text style={styles.machineryActionText}>Track Fleet</Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* Pending Booking Requests Section */}
+          <View style={styles.machinerySectionHeader}>
+            <Text style={styles.fpoSectionTitle}>Pending Booking Requests</Text>
+            <View style={styles.machineryBadgeRed}>
+              <Text style={styles.machineryBadgeRedText}>3</Text>
+            </View>
+          </View>
+
+          <View style={styles.machineryRequestsContainer}>
+            {/* Request 1 */}
+            <View style={styles.machineryRequestRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.machineryFarmerName}>Farmer: M. Reddy | Farm: 12 acres</Text>
+                <Text style={styles.machineryRequestSub}>Rice | Dist: 8km | Crop: Kharif</Text>
+              </View>
+              <View style={styles.machineryRequestBtns}>
+                <TouchableOpacity style={styles.machineryApproveBtn} onPress={() => Alert.alert("Booking Approved", "Booking approved.")}>
+                  <Text style={styles.machineryApproveText}>Approve</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.machineryDetailsBtn} onPress={() => Alert.alert("Booking Details", "Booking details modal.")}>
+                  <Text style={styles.machineryDetailsText}>Details</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {/* Request 2 */}
+            <View style={styles.machineryRequestRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.machineryFarmerName}>Farmer: L. Devi | Farm: 18 acres</Text>
+                <Text style={styles.machineryRequestSub}>Cotton | Dist: 15km</Text>
+              </View>
+              <View style={styles.machineryRequestBtns}>
+                <TouchableOpacity style={styles.machineryApproveBtn} onPress={() => Alert.alert("Booking Approved", "Booking approved.")}>
+                  <Text style={styles.machineryApproveText}>Approve</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.machineryDetailsBtn} onPress={() => Alert.alert("Booking Details", "Booking details modal.")}>
+                  <Text style={styles.machineryDetailsText}>Details</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            {/* Request 3 */}
+            <View style={[styles.machineryRequestRow, { borderBottomWidth: 0, paddingBottom: 4 }]}>
+              <Text style={[styles.machineryFarmerName, { color: '#4B5563', fontWeight: '700' }]}>
+                Tractor rental for plowing (Mahindra 575 DI)
+              </Text>
+            </View>
+          </View>
+
+          {/* Live Fleet Status Section */}
+          <Text style={[styles.fpoSectionTitle, { marginTop: 12 }]}>Live Fleet Status</Text>
+          <View style={{ gap: 12, marginBottom: 80 }}>
+            {/* Status 1 */}
+            <View style={styles.fleetCard}>
+              {/* Mini Map representation */}
+              <View style={styles.miniMap}>
+                <Ionicons name="location" size={24} color="#EF4444" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.fleetBookingNo}>Booking #4921</Text>
+                <Text style={styles.fleetMachineName}>John Deere Harvester</Text>
+                <Text style={styles.fleetFarmer}>Farmer G. Rao</Text>
+              </View>
+              <View style={styles.fleetRight}>
+                <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+                  <Ionicons name="battery-full" size={18} color="#10B981" />
+                  <MaterialCommunityIcons name="gas-station" size={18} color="#D97706" />
+                </View>
+                <Text style={styles.fleetStatusText}>Harvesting</Text>
+              </View>
+            </View>
+
+            {/* Status 2 */}
+            <View style={styles.fleetCard}>
+              {/* Mini Map representation */}
+              <View style={styles.miniMap}>
+                <Ionicons name="location" size={24} color="#EF4444" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.fleetBookingNo}>Booking #4922</Text>
+                <Text style={styles.fleetMachineName}>Mahindra 575 DI</Text>
+                <Text style={styles.fleetFarmer}>Farmer R. Patel</Text>
+              </View>
+              <View style={styles.fleetRight}>
+                <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+                  <Ionicons name="battery-full" size={18} color="#10B981" />
+                  <MaterialCommunityIcons name="gas-station" size={18} color="#D97706" />
+                </View>
+                <Text style={[styles.fleetStatusText, { color: '#2563EB' }]}>Plowing</Text>
+              </View>
+            </View>
+          </View>
+        </ScrollView>
+
+        {/* Floating Action Button */}
+        <TouchableOpacity style={styles.machineryFAB} onPress={() => Alert.alert("Add Listing", "Add a new machinery listing for rent.")}>
+          <Ionicons name="add" size={22} color="#FFFFFF" />
+          <Text style={styles.machineryFABText}>Add Listing</Text>
+        </TouchableOpacity>
+      </SafeAreaView>
+    );
+  }
+
+
 
   // Gov. Officer Dashboard rendering
   if (userRole === 'Gov. Officer') {
@@ -1438,5 +1657,278 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     textAlign: 'center',
     width: 36,
+  },
+  machineryHeader: {
+    backgroundColor: '#064E3B',
+    paddingHorizontal: 20,
+    paddingTop: 15,
+    paddingBottom: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  machineryHeaderLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  machineryAvatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#10B981',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+  },
+  machineryAvatarText: {
+    color: '#FFFFFF',
+    fontWeight: '800',
+    fontSize: 15,
+  },
+  machineryWelcome: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  machinerySubTitle: {
+    fontSize: 12,
+    color: '#A7F3D0',
+    fontWeight: '700',
+    marginTop: 2,
+  },
+  machineryNotifyBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'relative',
+  },
+  machineryNotifyBadge: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#EF4444',
+  },
+  earningsCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: '#E5E7EB',
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 15,
+    marginHorizontal: 20,
+    marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.02,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  earningsLabel: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#1F2937',
+  },
+  earningsValue: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#10B981',
+  },
+  progressRing: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 3,
+    borderColor: '#D1FAE5',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  progressText: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: '#064E3B',
+  },
+  machineryActionsRow: {
+    flexDirection: 'row',
+    gap: 10,
+    marginBottom: 24,
+  },
+  machineryActionBtn: {
+    flex: 1,
+    backgroundColor: '#F0FDF4',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#D1FAE5',
+    paddingVertical: 14,
+    paddingHorizontal: 8,
+    alignItems: 'center',
+    gap: 10,
+  },
+  machineryActionIconCircle: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: '#D1FAE5',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  machineryActionText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#064E3B',
+    textAlign: 'center',
+    lineHeight: 14,
+  },
+  machinerySectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 12,
+  },
+  machineryBadgeRed: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    backgroundColor: '#EF4444',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  machineryBadgeRedText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  machineryRequestsContainer: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#F0F0F0',
+    padding: 14,
+    marginBottom: 20,
+  },
+  machineryRequestRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  machineryFarmerName: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#111827',
+  },
+  machineryRequestSub: {
+    fontSize: 12,
+    color: '#6B7280',
+    marginTop: 2,
+    fontWeight: '600',
+  },
+  machineryRequestBtns: {
+    flexDirection: 'row',
+    gap: 6,
+  },
+  machineryApproveBtn: {
+    backgroundColor: '#064E3B',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+  },
+  machineryApproveText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  machineryDetailsBtn: {
+    borderWidth: 1,
+    borderColor: '#064E3B',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+  },
+  machineryDetailsText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#064E3B',
+  },
+  fleetCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#F0F0F0',
+    padding: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  miniMap: {
+    width: 60,
+    height: 60,
+    borderRadius: 12,
+    backgroundColor: '#EAEFEA',
+    borderWidth: 1,
+    borderColor: '#D1FAE5',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  fleetBookingNo: {
+    fontSize: 11,
+    color: '#9CA3AF',
+    fontWeight: '600',
+  },
+  fleetMachineName: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#1F2937',
+    marginTop: 2,
+  },
+  fleetFarmer: {
+    fontSize: 12,
+    color: '#6B7280',
+    fontWeight: '500',
+    marginTop: 2,
+  },
+  fleetRight: {
+    alignItems: 'flex-end',
+    gap: 6,
+  },
+  fleetStatusText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#10B981',
+  },
+  machineryFAB: {
+    position: 'absolute',
+    bottom: 20,
+    right: 20,
+    backgroundColor: '#064E3B',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 26,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    shadowColor: '#064E3B',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 6,
+    zIndex: 999,
+  },
+  machineryFABText: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#FFFFFF',
   },
 });

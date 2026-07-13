@@ -14,10 +14,11 @@ export default function TabLayout() {
   const isBuyer = userRole === 'Buyer';
   const isVendor = userRole === 'Vendor';
   const isGov = userRole === 'Gov. Officer';
+  const isMachinery = userRole === 'Machinery';
 
   // Customize active tint colors based on role
-  const activeTintColor = isBuyer ? '#D97706' : (isVendor ? '#4F46E5' : themeColors.primary);
-  const activeIconBg = isBuyer ? '#FEF3C7' : (isVendor ? '#EEF2FF' : themeColors.primaryLight);
+  const activeTintColor = isBuyer ? '#D97706' : (isVendor ? '#4F46E5' : (isMachinery ? '#064E3B' : themeColors.primary));
+  const activeIconBg = isBuyer ? '#FEF3C7' : (isVendor ? '#EEF2FF' : (isMachinery ? '#D1FAE5' : themeColors.primaryLight));
 
   return (
     <Tabs
@@ -54,7 +55,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          title: (isFPO || isBuyer || isVendor || isGov) ? 'Dashboard' : 'Home',
+          title: (isFPO || isBuyer || isVendor || isGov || isMachinery) ? 'Dashboard' : 'Home',
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -91,8 +92,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="products"
         options={{
-          title: 'Products',
-          href: isVendor ? undefined : (null as any),
+          title: isMachinery ? 'Machinery' : 'Products',
+          href: (isVendor || isMachinery) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -168,7 +169,7 @@ export default function TabLayout() {
         name="orders"
         options={{
           title: 'Orders',
-          href: (isBuyer || isVendor) ? undefined : (null as any),
+          href: (isBuyer || isVendor || isMachinery) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -187,7 +188,7 @@ export default function TabLayout() {
         name="messages"
         options={{
           title: 'Messages',
-          href: (isBuyer || isVendor) ? undefined : (null as any),
+          href: (isBuyer || isVendor || isMachinery) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -206,7 +207,7 @@ export default function TabLayout() {
         name="crops"
         options={{
           title: 'Crops',
-          href: (isFPO || isBuyer || isVendor || isGov) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor || isGov || isMachinery) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -225,7 +226,7 @@ export default function TabLayout() {
         name="market"
         options={{
           title: 'Market',
-          href: (isFPO || isBuyer || isVendor || isGov) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor || isGov || isMachinery) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',

@@ -19,6 +19,8 @@ const { width } = Dimensions.get('window');
 // Load generated local assets
 const tomatoImage = require('../../../assets/images/tomato.png');
 const paddyImage = require('../../../assets/images/paddy.png');
+const ragiImage = require('../../../assets/images/ragi.png');
+const maizeImage = require('../../../assets/images/maize.png');
 const tractorImage = require('../../../assets/images/tractor.png');
 const rotavatorImage = require('../../../assets/images/rotavator.png');
 const harvesterImage = require('../../../assets/images/harvester.png');
@@ -32,7 +34,6 @@ interface BuyerDemandItem {
   requiredBy: string;
   location: string;
   state: string;
-  iconColor: string;
   percentage?: string;
 }
 
@@ -68,6 +69,22 @@ interface BankItem {
   actionText: string;
 }
 
+// Buyer crop images mapping
+const CROP_IMAGES: { [key: string]: any } = {
+  bd1: tomatoImage,
+  bd2: paddyImage,
+  bd3: ragiImage,
+  bd4: maizeImage,
+};
+
+// Buyer crop pale background colors mapping
+const CROP_BG_COLORS: { [key: string]: string } = {
+  bd1: '#FEF2F2', // pale red
+  bd2: '#FEFCE8', // pale yellow
+  bd3: '#FAF5F0', // pale brown
+  bd4: '#FEFCE8', // pale yellow
+};
+
 // Vendor images mapping
 const VENDOR_IMAGES: { [key: string]: any } = {
   vs1: paddyImage, // Paddy Seeds
@@ -99,7 +116,6 @@ export default function MarketScreen() {
       requiredBy: '20 Jun 2024',
       location: 'Rampura',
       state: 'Mandya',
-      iconColor: '#EF4444',
       percentage: '40%'
     },
     {
@@ -108,8 +124,7 @@ export default function MarketScreen() {
       qtyNeeded: '50,000 kg',
       requiredBy: '25 Jun 2024',
       location: 'Mandya',
-      state: 'Karnataka',
-      iconColor: '#F59E0B'
+      state: 'Karnataka'
     },
     {
       id: 'bd3',
@@ -117,8 +132,7 @@ export default function MarketScreen() {
       qtyNeeded: '5,000 kg',
       requiredBy: '18 Jun 2024',
       location: 'Mandya',
-      state: 'Karnataka',
-      iconColor: '#8B5CF6'
+      state: 'Karnataka'
     },
     {
       id: 'bd4',
@@ -126,8 +140,7 @@ export default function MarketScreen() {
       qtyNeeded: '8,000 kg',
       requiredBy: '22 Jun 2024',
       location: 'Hassan',
-      state: 'Karnataka',
-      iconColor: '#3B82F6'
+      state: 'Karnataka'
     }
   ];
 
@@ -404,13 +417,13 @@ export default function MarketScreen() {
 
         <View style={styles.demandsList}>
           {buyerDemands.slice(0, 2).map((item) => {
-            const isTomato = item.cropName === 'Tomato';
-            const imgSource = isTomato ? tomatoImage : paddyImage;
             return (
               <View key={item.id} style={styles.demandListItem}>
                 <View style={styles.demandItemLeft}>
-                  <Image source={imgSource} style={styles.cropThumb} />
-                  <View style={{ marginLeft: 4 }}>
+                  <View style={[styles.cropThumbContainerSmall, { backgroundColor: CROP_BG_COLORS[item.id] || '#F3F4F6' }]}>
+                    <Image source={CROP_IMAGES[item.id]} style={styles.cropThumbSmallImage} />
+                  </View>
+                  <View style={{ marginLeft: 6 }}>
                     <Text style={styles.demandCropName}>{item.cropName}</Text>
                     <Text style={styles.demandQty}>{item.qtyNeeded}</Text>
                     <Text style={styles.demandDate}>By {item.requiredBy}</Text>
@@ -477,8 +490,6 @@ export default function MarketScreen() {
         <ScrollView contentContainerStyle={styles.subViewScrollContent} showsVerticalScrollIndicator={false}>
           <View style={styles.listContainer}>
             {filtered.map((item) => {
-              const isTomato = item.cropName === 'Tomato';
-              const imgSource = isTomato ? tomatoImage : paddyImage;
               return (
                 <TouchableOpacity 
                   key={item.id} 
@@ -487,15 +498,16 @@ export default function MarketScreen() {
                   activeOpacity={0.8}
                 >
                   <View style={styles.demandCardLeft}>
-                    <Image source={imgSource} style={styles.cropThumbBig} />
-                    <View style={{ marginLeft: 4 }}>
+                    <View style={[styles.cropThumbContainerBig, { backgroundColor: CROP_BG_COLORS[item.id] || '#F3F4F6' }]}>
+                      <Image source={CROP_IMAGES[item.id]} style={styles.cropThumbBigImage} />
+                    </View>
+                    <View style={{ marginLeft: 8 }}>
                       <Text style={styles.cardCropName}>{item.cropName}</Text>
                       <Text style={styles.cardQtyValue}>{item.qtyNeeded}</Text>
                       <Text style={styles.cardDateValue}>Required by {item.requiredBy}</Text>
                       <Text style={styles.cardLocValue}>{item.location}, {item.state}</Text>
                     </View>
                   </View>
-                  <Ionicons name="chevron-forward" size={20} color="#9CA3AF" />
                 </TouchableOpacity>
               );
             })}
@@ -840,11 +852,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-  cropThumb: {
+  cropThumbContainerSmall: {
     width: 44,
     height: 44,
-    borderRadius: 10,
-    backgroundColor: '#F3F4F6',
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
+  },
+  cropThumbSmallImage: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    resizeMode: 'contain',
   },
   demandCropName: {
     fontSize: 15,
@@ -942,8 +963,8 @@ const styles = StyleSheet.create({
   },
   demandDetailCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: 16,
+    borderRadius: 18,
+    padding: 18,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -953,35 +974,43 @@ const styles = StyleSheet.create({
   demandCardLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
+    gap: 16,
   },
-  cropThumbBig: {
-    width: 56,
-    height: 56,
-    borderRadius: 12,
-    backgroundColor: '#F3F4F6',
+  cropThumbContainerBig: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
+  },
+  cropThumbBigImage: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    resizeMode: 'contain',
   },
   cardCropName: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: Colors.light.text,
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#111827',
   },
   cardQtyValue: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: Colors.light.textSecondary,
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#1F2937',
     marginTop: 2,
   },
   cardDateValue: {
-    fontSize: 11,
-    color: '#9CA3AF',
-    marginTop: 1,
+    fontSize: 12,
+    color: '#6B7280',
+    marginTop: 2,
   },
   cardLocValue: {
     fontSize: 12,
-    fontWeight: '700',
-    color: Colors.light.primary,
-    marginTop: 3,
+    color: '#6B7280',
+    marginTop: 2,
   },
   productGrid: {
     flexDirection: 'row',
@@ -996,7 +1025,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     borderColor: '#F0F0F0',
-    height: 220,
+    height: 240,
     justifyContent: 'space-between',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
@@ -1006,7 +1035,7 @@ const styles = StyleSheet.create({
   },
   productImageContainer: {
     width: '100%',
-    height: 120,
+    height: 136,
     backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',

@@ -15,10 +15,20 @@ export default function TabLayout() {
   const isVendor = userRole === 'Vendor';
   const isGov = userRole === 'Gov. Officer';
   const isMachinery = userRole === 'Machinery';
+  const isInsurance = userRole === 'Insurance';
 
   // Customize active tint colors based on role
-  const activeTintColor = isBuyer ? '#D97706' : (isVendor ? '#4F46E5' : (isMachinery ? '#064E3B' : themeColors.primary));
-  const activeIconBg = isBuyer ? '#FEF3C7' : (isVendor ? '#EEF2FF' : (isMachinery ? '#D1FAE5' : themeColors.primaryLight));
+  const activeTintColor = isBuyer ? '#D97706' : 
+                          isVendor ? '#4F46E5' : 
+                          isMachinery ? '#064E3B' : 
+                          isInsurance ? '#E11D48' : 
+                          themeColors.primary;
+
+  const activeIconBg = isBuyer ? '#FEF3C7' : 
+                       isVendor ? '#EEF2FF' : 
+                       isMachinery ? '#D1FAE5' : 
+                       isInsurance ? '#FFE4E6' : 
+                       themeColors.primaryLight;
 
   return (
     <Tabs
@@ -55,7 +65,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          title: (isFPO || isBuyer || isVendor || isGov || isMachinery) ? 'Dashboard' : 'Home',
+          title: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance) ? 'Dashboard' : 'Home',
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -123,6 +133,44 @@ export default function TabLayout() {
               backgroundColor: focused ? activeIconBg : 'transparent',
             }}>
               <Ionicons name={focused ? "document-text" : "document-text-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="policies"
+        options={{
+          title: 'Policies',
+          href: isInsurance ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "shield" : "shield-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="claims"
+        options={{
+          title: 'Claims',
+          href: isInsurance ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "clipboard" : "clipboard-outline"} size={20} color={focused ? activeTintColor : color} />
             </View>
           ),
         }}
@@ -207,7 +255,7 @@ export default function TabLayout() {
         name="crops"
         options={{
           title: 'Crops',
-          href: (isFPO || isBuyer || isVendor || isGov || isMachinery) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -226,7 +274,7 @@ export default function TabLayout() {
         name="market"
         options={{
           title: 'Market',
-          href: (isFPO || isBuyer || isVendor || isGov || isMachinery) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor || isGov || isMachinery || isInsurance) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -245,7 +293,7 @@ export default function TabLayout() {
         name="reports"
         options={{
           title: 'Reports',
-          href: (isFPO || isGov) ? undefined : (null as any),
+          href: (isFPO || isGov || isInsurance) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -264,7 +312,7 @@ export default function TabLayout() {
         name="more"
         options={{
           title: 'More',
-          href: (isFPO || isGov) ? undefined : (null as any),
+          href: (isFPO || isGov || isInsurance) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -283,7 +331,7 @@ export default function TabLayout() {
         name="profile"
         options={{
           title: 'Profile',
-          href: (isFPO || isGov) ? (null as any) : undefined,
+          href: (isFPO || isGov || isInsurance) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',

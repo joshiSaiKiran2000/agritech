@@ -93,6 +93,145 @@ export default function HomeScreen() {
   const { phoneNumber, userName, userRole, crops, villageStats } = useApp();
   const router = useRouter();
 
+  // Insurance Dashboard rendering
+  if (userRole === 'Insurance') {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* Insurance Header */}
+          <View style={styles.fpoHeader}>
+            <View>
+              <Text style={styles.insuranceDashboardTitle}>Insurance Dashboard</Text>
+              <Text style={styles.insuranceDashboardSubtitle}>Bharat Insurance</Text>
+            </View>
+            <TouchableOpacity style={styles.insuranceNotifyBtn} onPress={() => Alert.alert("Notifications", "You have no new notifications.")}>
+              <Ionicons name="notifications-outline" size={24} color="#E11D48" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Overview Grid Section */}
+          <Text style={styles.fpoSectionTitle}>Overview</Text>
+          <View style={styles.fpoOverviewGrid}>
+            <View style={styles.fpoOverviewRow}>
+              {/* Card 1: Total Policies */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#FFE4E6' }]}>
+                  <Ionicons name="document-text" size={20} color="#E11D48" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Policies</Text>
+                  <Text style={styles.fpoCardValue}>2,350</Text>
+                </View>
+              </View>
+
+              {/* Card 2: Active Policies */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#FFE4E6' }]}>
+                  <Ionicons name="shield-checkmark" size={20} color="#E11D48" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Active Policies</Text>
+                  <Text style={styles.fpoCardValue}>1,890</Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={[styles.fpoOverviewRow, { marginTop: 12 }]}>
+              {/* Card 3: Total Claims */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#FFE4E6' }]}>
+                  <Ionicons name="alert-circle" size={20} color="#E11D48" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Claims</Text>
+                  <Text style={styles.fpoCardValue}>320</Text>
+                </View>
+              </View>
+
+              {/* Card 4: Claims Settled */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#FFE4E6' }]}>
+                  <Ionicons name="checkmark-circle" size={20} color="#E11D48" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Claims Settled</Text>
+                  <Text style={styles.fpoCardValue}>280</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Recent Claims Section */}
+          <View style={styles.buyerDemandsHeader}>
+            <Text style={styles.fpoSectionTitle}>Recent Claims</Text>
+            <TouchableOpacity onPress={() => router.push('/(tabs)/claims')}>
+              <Text style={styles.insuranceSeeAllText}>View All</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.buyerDemandsContainer}>
+            {/* Card 1: Ramesh Kumar */}
+            <TouchableOpacity style={styles.buyerDemandRow} onPress={() => router.push('/(tabs)/claims')}>
+              <View style={[styles.insuranceUserAvatar, { backgroundColor: '#EFF6FF' }]}>
+                <Text style={[styles.insuranceAvatarTextCol, { color: '#2563EB' }]}>RK</Text>
+              </View>
+              <View style={styles.insuranceClaimInfo}>
+                <View style={styles.insuranceClaimTop}>
+                  <Text style={styles.insuranceHolderTitle}>Ramesh Kumar</Text>
+                  <View style={[styles.insuranceStatusBadge, { backgroundColor: '#D1FAE5' }]}>
+                    <Text style={[styles.insuranceStatusText, { color: '#059669' }]}>Approved</Text>
+                  </View>
+                </View>
+                <View style={styles.insuranceClaimBottom}>
+                  <Text style={styles.insurancePolicyType}>Crop Insurance</Text>
+                  <Text style={styles.insuranceClaimAmount}>₹24,650</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+
+            {/* Card 2: Suresh Babu */}
+            <TouchableOpacity style={styles.buyerDemandRow} onPress={() => router.push('/(tabs)/claims')}>
+              <View style={[styles.insuranceUserAvatar, { backgroundColor: '#ECFDF5' }]}>
+                <Text style={[styles.insuranceAvatarTextCol, { color: '#059669' }]}>SB</Text>
+              </View>
+              <View style={styles.insuranceClaimInfo}>
+                <View style={styles.insuranceClaimTop}>
+                  <Text style={styles.insuranceHolderTitle}>Suresh Babu</Text>
+                  <View style={[styles.insuranceStatusBadge, { backgroundColor: '#D1FAE5' }]}>
+                    <Text style={[styles.insuranceStatusText, { color: '#059669' }]}>Approved</Text>
+                  </View>
+                </View>
+                <View style={styles.insuranceClaimBottom}>
+                  <Text style={styles.insurancePolicyType}>Livestock Insurance</Text>
+                  <Text style={styles.insuranceClaimAmount}>₹18,300</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+
+            {/* Card 3: Lakshmi Devi */}
+            <TouchableOpacity style={[styles.buyerDemandRow, { borderBottomWidth: 0 }]} onPress={() => router.push('/(tabs)/claims')}>
+              <View style={[styles.insuranceUserAvatar, { backgroundColor: '#FFFBEB' }]}>
+                <Text style={[styles.insuranceAvatarTextCol, { color: '#D97706' }]}>LD</Text>
+              </View>
+              <View style={styles.insuranceClaimInfo}>
+                <View style={styles.insuranceClaimTop}>
+                  <Text style={styles.insuranceHolderTitle}>Lakshmi Devi</Text>
+                  <View style={[styles.insuranceStatusBadge, { backgroundColor: '#FEF3C7' }]}>
+                    <Text style={[styles.insuranceStatusText, { color: '#D97706' }]}>Pending</Text>
+                  </View>
+                </View>
+                <View style={styles.insuranceClaimBottom}>
+                  <Text style={styles.insurancePolicyType}>Crop Insurance</Text>
+                  <Text style={styles.insuranceClaimAmount}>₹21,000</Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
+
   // Machinery Owner Dashboard rendering
   if (userRole === 'Machinery') {
     return (
@@ -1930,5 +2069,81 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800',
     color: '#FFFFFF',
+  },
+  insuranceDashboardTitle: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#9F1239',
+    letterSpacing: -0.5,
+  },
+  insuranceDashboardSubtitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#E11D48',
+    marginTop: 2,
+  },
+  insuranceNotifyBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#FFE4E6',
+  },
+  insuranceSeeAllText: {
+    fontSize: 14,
+    color: '#E11D48',
+    fontWeight: '700',
+  },
+  insuranceUserAvatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  insuranceAvatarTextCol: {
+    fontSize: 14,
+    fontWeight: '800',
+  },
+  insuranceClaimInfo: {
+    flex: 1,
+  },
+  insuranceClaimTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  insuranceHolderTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  insuranceStatusBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+  },
+  insuranceStatusText: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  insuranceClaimBottom: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  insurancePolicyType: {
+    fontSize: 12,
+    color: '#6B7280',
+    fontWeight: '500',
+  },
+  insuranceClaimAmount: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#1F2937',
   },
 });

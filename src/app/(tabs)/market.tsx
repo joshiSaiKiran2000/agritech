@@ -25,6 +25,11 @@ const tractorImage = require('../../../assets/images/tractor.png');
 const rotavatorImage = require('../../../assets/images/rotavator.png');
 const harvesterImage = require('../../../assets/images/harvester.png');
 const sprayerImage = require('../../../assets/images/sprayer.png');
+const paddySeedsImage = require('../../../assets/images/paddy_seeds.png');
+const ureaImage = require('../../../assets/images/urea.png');
+const dapImage = require('../../../assets/images/dap.png');
+const pesticideImage = require('../../../assets/images/pesticide.png');
+const nutrientsImage = require('../../../assets/images/nutrients.png');
 
 // Types definitions
 interface BuyerDemandItem {
@@ -87,11 +92,11 @@ const CROP_BG_COLORS: { [key: string]: string } = {
 
 // Vendor images mapping
 const VENDOR_IMAGES: { [key: string]: any } = {
-  vs1: paddyImage, // Paddy Seeds
-  vs2: { uri: 'https://images.unsplash.com/photo-1628352081506-83c43123ed6d?w=200&auto=format&fit=crop&q=80' }, // Urea
-  vs3: { uri: 'https://images.unsplash.com/photo-1595855759920-86582396756a?w=200&auto=format&fit=crop&q=80' }, // DAP
-  vs4: { uri: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=200&auto=format&fit=crop&q=80' }, // Pesticide
-  vs5: { uri: 'https://images.unsplash.com/photo-1618220179428-22790b461013?w=200&auto=format&fit=crop&q=80' }, // Nutrients
+  vs1: paddySeedsImage, // Paddy Seeds
+  vs2: ureaImage, // Urea
+  vs3: dapImage, // DAP
+  vs4: pesticideImage, // Pesticide
+  vs5: nutrientsImage, // Nutrients
   vs6: { uri: 'https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?w=200&auto=format&fit=crop&q=80' }, // Drip Kit
 };
 
@@ -542,7 +547,24 @@ export default function MarketScreen() {
                 activeOpacity={0.8}
               >
                 <View style={styles.productImageContainer}>
-                  <Image source={VENDOR_IMAGES[item.id]} style={styles.productImage} />
+                  {item.id === 'vs6' ? (
+                    <View style={styles.dripIllustrationContainer}>
+                      {/* Tube Loop / Coil */}
+                      <View style={styles.dripCoilOuter}>
+                        <View style={styles.dripCoilInner} />
+                      </View>
+                      {/* Connecting Tube arch */}
+                      <View style={styles.dripConnectingTube} />
+                      {/* White Jug/Canister */}
+                      <View style={styles.dripJugBody}>
+                        {/* Green brand logo/label */}
+                        <View style={styles.dripJugLabel} />
+                      </View>
+                      <View style={styles.dripJugCap} />
+                    </View>
+                  ) : (
+                    <Image source={VENDOR_IMAGES[item.id]} style={styles.productImage} />
+                  )}
                 </View>
                 <View style={styles.productInfo}>
                   <Text style={styles.productName}>{item.itemName}</Text>
@@ -1136,5 +1158,71 @@ const styles = StyleSheet.create({
     color: Colors.light.textSecondary,
     textAlign: 'center',
     marginTop: 40,
+  },
+  dripIllustrationContainer: {
+    width: '100%',
+    height: '100%',
+    position: 'relative',
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  dripCoilOuter: {
+    position: 'absolute',
+    left: 20,
+    bottom: 22,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    borderWidth: 3.5,
+    borderColor: '#3B82F6',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  dripCoilInner: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    borderWidth: 2.5,
+    borderColor: '#60A5FA',
+  },
+  dripConnectingTube: {
+    position: 'absolute',
+    left: 42,
+    bottom: 48,
+    width: 42,
+    height: 38,
+    borderTopLeftRadius: 40,
+    borderTopWidth: 3,
+    borderLeftWidth: 3,
+    borderColor: '#3B82F6',
+  },
+  dripJugBody: {
+    position: 'absolute',
+    right: 22,
+    bottom: 18,
+    width: 32,
+    height: 60,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 2,
+    borderColor: '#9CA3AF',
+    borderRadius: 6,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  dripJugLabel: {
+    width: 20,
+    height: 18,
+    backgroundColor: '#10B981',
+    borderRadius: 2,
+  },
+  dripJugCap: {
+    position: 'absolute',
+    right: 29,
+    bottom: 78,
+    width: 18,
+    height: 6,
+    backgroundColor: '#1E3A8A',
+    borderRadius: 2,
   },
 });

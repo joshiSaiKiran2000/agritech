@@ -12,10 +12,11 @@ export default function TabLayout() {
   const { userRole } = useApp();
   const isFPO = userRole === 'FPO Admin';
   const isBuyer = userRole === 'Buyer';
+  const isVendor = userRole === 'Vendor';
 
-  // Customized active tint color for Buyer role (orange theme)
-  const activeTintColor = isBuyer ? '#D97706' : themeColors.primary;
-  const activeIconBg = isBuyer ? '#FEF3C7' : themeColors.primaryLight;
+  // Customize active tint colors based on role
+  const activeTintColor = isBuyer ? '#D97706' : (isVendor ? '#4F46E5' : themeColors.primary);
+  const activeIconBg = isBuyer ? '#FEF3C7' : (isVendor ? '#EEF2FF' : themeColors.primaryLight);
 
   return (
     <Tabs
@@ -52,7 +53,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="home"
         options={{
-          title: (isFPO || isBuyer) ? 'Dashboard' : 'Home',
+          title: (isFPO || isBuyer || isVendor) ? 'Dashboard' : 'Home',
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -87,6 +88,25 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
+        name="products"
+        options={{
+          title: 'Products',
+          href: isVendor ? undefined : (null as any),
+          tabBarIcon: ({ color, focused }) => (
+            <View style={{
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 52,
+              height: 30,
+              borderRadius: 16,
+              backgroundColor: focused ? activeIconBg : 'transparent',
+            }}>
+              <Ionicons name={focused ? "grid" : "grid-outline"} size={20} color={focused ? activeTintColor : color} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="demands"
         options={{
           title: 'Demands',
@@ -109,7 +129,7 @@ export default function TabLayout() {
         name="orders"
         options={{
           title: 'Orders',
-          href: isBuyer ? undefined : (null as any),
+          href: (isBuyer || isVendor) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -128,7 +148,7 @@ export default function TabLayout() {
         name="messages"
         options={{
           title: 'Messages',
-          href: isBuyer ? undefined : (null as any),
+          href: (isBuyer || isVendor) ? undefined : (null as any),
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -147,7 +167,7 @@ export default function TabLayout() {
         name="crops"
         options={{
           title: 'Crops',
-          href: (isFPO || isBuyer) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',
@@ -166,7 +186,7 @@ export default function TabLayout() {
         name="market"
         options={{
           title: 'Market',
-          href: (isFPO || isBuyer) ? (null as any) : undefined,
+          href: (isFPO || isBuyer || isVendor) ? (null as any) : undefined,
           tabBarIcon: ({ color, focused }) => (
             <View style={{
               alignItems: 'center',

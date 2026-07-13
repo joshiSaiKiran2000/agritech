@@ -22,10 +22,137 @@ const { width } = Dimensions.get('window');
 const tomatoImage = require('../../../assets/images/tomato.png');
 const paddyImage = require('../../../assets/images/paddy.png');
 const ragiImage = require('../../../assets/images/ragi.png');
+const paddySeedsImage = require('../../../assets/images/paddy_seeds.png');
+const ureaImage = require('../../../assets/images/urea.png');
+const dapImage = require('../../../assets/images/dap.png');
 
 export default function HomeScreen() {
   const { phoneNumber, userName, userRole, crops, villageStats } = useApp();
   const router = useRouter();
+
+  // Vendor Dashboard rendering
+  if (userRole === 'Vendor') {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+          {/* Vendor Header */}
+          <View style={styles.fpoHeader}>
+            <View>
+              <Text style={styles.vendorTitle}>Vendor Dashboard</Text>
+              <Text style={styles.vendorSubtitle}>Krishi Seeds & Agro</Text>
+            </View>
+            <TouchableOpacity style={styles.vendorNotifyBtn} onPress={() => Alert.alert("Notifications", "You have no new notifications.")}>
+              <Ionicons name="notifications-outline" size={24} color="#4F46E5" />
+            </TouchableOpacity>
+          </View>
+
+          {/* Overview Grid Section */}
+          <Text style={styles.fpoSectionTitle}>Overview</Text>
+          <View style={styles.fpoOverviewGrid}>
+            <View style={styles.fpoOverviewRow}>
+              {/* Card 1: Total Products */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#EEF2FF' }]}>
+                  <Ionicons name="grid" size={20} color="#4F46E5" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Products</Text>
+                  <Text style={styles.fpoCardValue}>25</Text>
+                </View>
+              </View>
+
+              {/* Card 2: Total Orders */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#EEF2FF' }]}>
+                  <Ionicons name="clipboard" size={20} color="#4F46E5" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Orders</Text>
+                  <Text style={styles.fpoCardValue}>18</Text>
+                </View>
+              </View>
+            </View>
+
+            <View style={[styles.fpoOverviewRow, { marginTop: 12 }]}>
+              {/* Card 3: Total Sales */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#EEF2FF' }]}>
+                  <Ionicons name="cash" size={20} color="#4F46E5" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Total Sales (₹)</Text>
+                  <Text style={styles.fpoCardValue}>1,24,500</Text>
+                </View>
+              </View>
+
+              {/* Card 4: Pending Orders */}
+              <View style={styles.fpoOverviewCard}>
+                <View style={[styles.fpoCardIconBg, { backgroundColor: '#EEF2FF' }]}>
+                  <Ionicons name="time" size={20} color="#4F46E5" />
+                </View>
+                <View style={styles.fpoCardTextContent}>
+                  <Text style={styles.fpoCardLabel}>Pending Orders</Text>
+                  <Text style={styles.fpoCardValue}>6</Text>
+                </View>
+              </View>
+            </View>
+          </View>
+
+          {/* Top Products Section */}
+          <View style={styles.buyerDemandsHeader}>
+            <Text style={styles.fpoSectionTitle}>Top Products</Text>
+            <TouchableOpacity onPress={() => router.push('/(tabs)/products')}>
+              <Text style={styles.vendorSeeAllText}>View All</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.buyerDemandsContainer}>
+            {/* Card 1: Paddy Seeds */}
+            <TouchableOpacity style={styles.buyerDemandRow} onPress={() => router.push('/(tabs)/products')}>
+              <View style={styles.vendorProductImgContainer}>
+                <Image source={paddySeedsImage} style={styles.vendorProductImg} />
+              </View>
+              <View style={styles.vendorProductInfo}>
+                <View style={styles.vendorProductTop}>
+                  <Text style={styles.vendorProductName}>Paddy Seeds</Text>
+                  <Text style={[styles.vendorStockStatus, { color: '#059669' }]}>In Stock</Text>
+                </View>
+                <Text style={styles.vendorProductPrice}>₹950 / kg</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Card 2: Urea */}
+            <TouchableOpacity style={styles.buyerDemandRow} onPress={() => router.push('/(tabs)/products')}>
+              <View style={styles.vendorProductImgContainer}>
+                <Image source={ureaImage} style={styles.vendorProductImg} />
+              </View>
+              <View style={styles.vendorProductInfo}>
+                <View style={styles.vendorProductTop}>
+                  <Text style={styles.vendorProductName}>Urea Fertilizer</Text>
+                  <Text style={[styles.vendorStockStatus, { color: '#059669' }]}>In Stock</Text>
+                </View>
+                <Text style={styles.vendorProductPrice}>₹266 / bag</Text>
+              </View>
+            </TouchableOpacity>
+
+            {/* Card 3: DAP */}
+            <TouchableOpacity style={[styles.buyerDemandRow, { borderBottomWidth: 0 }]} onPress={() => router.push('/(tabs)/products')}>
+              <View style={styles.vendorProductImgContainer}>
+                <Image source={dapImage} style={styles.vendorProductImg} />
+              </View>
+              <View style={styles.vendorProductInfo}>
+                <View style={styles.vendorProductTop}>
+                  <Text style={styles.vendorProductName}>DAP Fertilizer</Text>
+                  <Text style={[styles.vendorStockStatus, { color: '#D97706' }]}>Low Stock</Text>
+                </View>
+                <Text style={styles.vendorProductPrice}>₹1,350 / bag</Text>
+              </View>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
+  }
 
   // Buyer Dashboard rendering
   if (userRole === 'Buyer') {
@@ -887,6 +1014,71 @@ const styles = StyleSheet.create({
     color: '#4B5563',
     fontWeight: '700',
     marginTop: 8,
+  },
+  vendorTitle: {
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#1E1B4B',
+    letterSpacing: -0.5,
+  },
+  vendorSubtitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#4F46E5',
+    marginTop: 2,
+  },
+  vendorNotifyBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#EEF2FF',
+  },
+  vendorSeeAllText: {
+    fontSize: 14,
+    color: '#4F46E5',
+    fontWeight: '700',
+  },
+  vendorProductImgContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 8,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#F3F4F6',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  vendorProductImg: {
+    width: 38,
+    height: 38,
+    resizeMode: 'contain',
+  },
+  vendorProductInfo: {
+    flex: 1,
+  },
+  vendorProductTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  vendorProductName: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  vendorStockStatus: {
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  vendorProductPrice: {
+    fontSize: 14,
+    fontWeight: '800',
+    color: '#1F2937',
+    marginTop: 2,
   },
   buyerTitle: {
     fontSize: 24,

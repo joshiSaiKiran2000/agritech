@@ -14,6 +14,7 @@ import {
   Modal
 } from 'react-native';
 import { useRouter, useLocalSearchParams } from 'expo-router';
+import { useApp } from '@/context/AppContext';
 import { Colors } from '@/constants/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -26,6 +27,7 @@ interface FileState {
 export default function FarmerRegistrationScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
+  const { phoneNumber, login } = useApp();
   const prefilledName = typeof params.name === 'string' ? params.name : '';
 
   // Form Fields
@@ -127,8 +129,9 @@ export default function FarmerRegistrationScreen() {
 
   const handleModalConfirm = () => {
     setShowSuccessModal(false);
-    // Navigate back to login
-    router.replace('/login');
+    // Log the newly registered farmer in and go straight to the home screen
+    login(phoneNumber, `${name.trim()} ${surname.trim()}`.trim(), 'Farmer');
+    router.replace('/(tabs)/home');
   };
 
   return (
@@ -376,10 +379,10 @@ export default function FarmerRegistrationScreen() {
             </View>
             <Text style={styles.modalTitle}>Account Created!</Text>
             <Text style={styles.modalSubtitle}>
-              Your farmer profile has been registered successfully. Please log in using your registered mobile number.
+              Your farmer profile has been registered successfully.
             </Text>
             <TouchableOpacity style={styles.modalBtn} onPress={handleModalConfirm}>
-              <Text style={styles.modalBtnText}>Proceed to Login</Text>
+              <Text style={styles.modalBtnText}>Proceed to Home</Text>
             </TouchableOpacity>
           </View>
         </View>

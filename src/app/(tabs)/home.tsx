@@ -1202,24 +1202,6 @@ export default function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        {/* Advisory Alert Banner */}
-        <View style={styles.advisoryBanner}>
-          <View style={styles.advisoryHeader}>
-            <Ionicons name="alert-circle" size={20} color={Colors.light.accent} />
-            <Text style={styles.advisoryTitle}>Critical Community Advisory</Text>
-          </View>
-          <Text style={styles.advisoryText}>
-            Wheat is currently being grown on 100% of Nashik Rural area. Please check the Crops dashboard and consider diversifying to avoid market oversupply and drop in selling price.
-          </Text>
-          <TouchableOpacity 
-            style={styles.advisoryBtn}
-            onPress={() => router.push('/(tabs)/crops')}
-          >
-            <Text style={styles.advisoryBtnText}>View Village Details</Text>
-            <Ionicons name="arrow-forward" size={14} color={Colors.light.accent} />
-          </TouchableOpacity>
-        </View>
-
         {/* Dynamic Activity / Crop plans */}
         <View style={styles.recentPlanHeader}>
           <Text style={styles.sectionTitle}>My Crop Plans</Text>
@@ -1428,41 +1410,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: Colors.light.text,
     textAlign: 'center',
-  },
-  advisoryBanner: {
-    backgroundColor: Colors.light.accentLight,
-    borderWidth: 1,
-    borderColor: '#FCA5A5',
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 24,
-  },
-  advisoryHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  advisoryTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: Colors.light.accent,
-    marginLeft: 6,
-  },
-  advisoryText: {
-    fontSize: 12,
-    color: '#7F1D1D',
-    lineHeight: 18,
-  },
-  advisoryBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 10,
-  },
-  advisoryBtnText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: Colors.light.accent,
-    marginRight: 4,
   },
   recentPlanHeader: {
     flexDirection: 'row',

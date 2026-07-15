@@ -131,17 +131,6 @@ export default function CropsScreen() {
           </View>
         </View>
 
-        {/* Community Advisory Box */}
-        {villageStats.advisory ? (
-          <View style={styles.advisoryBox}>
-            <View style={styles.advisoryTitleRow}>
-              <Ionicons name="bulb" size={18} color="#C2410C" />
-              <Text style={styles.advisoryBoxTitle}>Community Advisory</Text>
-            </View>
-            <Text style={styles.advisoryBoxText}>{villageStats.advisory}</Text>
-          </View>
-        ) : null}
-
         {/* Crop distribution */}
         <Text style={styles.dbSectionTitle}>Crop distribution</Text>
         
@@ -213,17 +202,6 @@ export default function CropsScreen() {
             <Text style={styles.dbStatLabel}>Villages</Text>
           </View>
         </View>
-
-        {/* Mandal Advisory */}
-        {mandalStats.advisory ? (
-          <View style={styles.advisoryBox}>
-            <View style={styles.advisoryTitleRow}>
-              <Ionicons name="bulb" size={18} color="#C2410C" />
-              <Text style={styles.advisoryBoxTitle}>Mandal-level advisory</Text>
-            </View>
-            <Text style={styles.advisoryBoxText}>{mandalStats.advisory}</Text>
-          </View>
-        ) : null}
 
         {/* Crop distribution */}
         <Text style={styles.dbSectionTitle}>Crop distribution — mandal</Text>
@@ -552,30 +530,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: Colors.light.textSecondary,
     marginTop: 1,
-  },
-  advisoryBox: {
-    backgroundColor: '#FFFBEB',
-    borderWidth: 1.5,
-    borderColor: '#FEF3C7',
-    borderRadius: 16,
-    padding: 16,
-    marginBottom: 20,
-  },
-  advisoryTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 6,
-    gap: 6,
-  },
-  advisoryBoxTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#C2410C',
-  },
-  advisoryBoxText: {
-    fontSize: 12,
-    color: '#9A3412',
-    lineHeight: 18,
   },
   dbSectionTitle: {
     fontSize: 16,

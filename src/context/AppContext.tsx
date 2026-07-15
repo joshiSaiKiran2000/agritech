@@ -3,6 +3,8 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 export interface CropPlan {
   id: string;
   name: string; // Wheat, Rice, Maize, Sugarcane, etc.
+  variety?: string; // e.g. Swarna, HD 2967
+  scientificName?: string; // e.g. Oryza sativa
   landArea: number; // acres
   season: 'Kharif' | 'Rabi' | 'Zaid';
   sowingDays: number; // Sowing in (days from today)

@@ -67,7 +67,10 @@ export default function CropsScreen() {
           <View key={crop.id} style={styles.myCropItemCard}>
             <View style={styles.myCropHeader}>
               <View style={styles.myCropTitleContainer}>
-                <Text style={styles.myCropName}>{crop.name}</Text>
+                <Text style={styles.myCropName}>
+                  {crop.name}
+                  {crop.variety ? ` · ${crop.variety}` : ''}
+                </Text>
                 <View style={styles.myCropBadge}>
                   <Text style={styles.myCropBadgeText}>{crop.status}</Text>
                 </View>

@@ -1217,7 +1217,10 @@ export default function HomeScreen() {
                 <Ionicons name="leaf" size={20} color={Colors.light.primary} />
               </View>
               <View>
-                <Text style={styles.cropName}>{crop.name}</Text>
+                <Text style={styles.cropName}>
+                  {crop.name}
+                  {crop.variety ? ` · ${crop.variety}` : ''}
+                </Text>
                 <Text style={styles.cropDetails}>
                   {crop.landArea} acres • {crop.season}
                 </Text>
